@@ -1,15 +1,26 @@
 {
-  "lastUpdated": "2026-11-28T00:51:01.738Z",
+  "lastUpdated": "2026-11-28T23:06:24.311Z",
   "items": [
     {
+      "title": "Stop Writing Glue Code: AI in Java, the Clean Way",
+      "titleZh": "别再写胶水代码：在Java中干净地使用AI",
+      "link": "https://dev.to/said_olano/stop-writing-glue-code-ai-in-java-the-clean-way-428p",
+      "author": "Said Olano",
+      "source": "Dev.to",
+      "sourceType": "devto",
+      "pubDate": "2026-11-28T22:47:22.000Z",
+      "summaryZh": "## 中文摘要\n\n**用户场景**：Java 项目中集成 AI 时，开发者往往写大量\"胶水代码\"——拼接 prompt 字符串、调用 HTTP 客户端、从 JSON 中提取文本、按换行拆分、解析整数，还要祈祷模型没在开头加一句\"Sure! Here is your result:\"。这类代码脆弱且掩盖了真正关心的东西：应用所需数据的结构。\n\n**核心方法**：项目 03-structured-outputs 展示了基于 LangChain4J 的干净做法。只需声明一个 Java record（如 `MovieReview`，含 title、rating、sentiment、summary 四个字段），再声明一个返回该 record 的接口方法，由框架负责模型回答与 Java 类型之间的映射。整个示例仅约 50 行、单个类，依赖只有 `langchain4j-anthropic`，无需 Spring 或额外 JSON 库。\n\n**关键技巧**：\n1. **用 record 定义数据契约**：不可变、简洁，自动生成构造器和访问器，无需 Lombok。\n2. **@SystemMessage 逐字段描述含义**：record 告诉框架产出什么类型，系统消息告诉模型每个字段的含义（如 rating 为 1–10 整数、sentiment 限定三个枚举值、summary 一句话英文），消除歧义。\n3. **@UserMessage 标注参数**：调用代码像普通方法调用，无需拼接 prompt。\n4. **temperature(0.0)** 提升抽取的确定性。\n5. **注意坑**：若模型返回无法映射到 record 的内容，LangChain4J 会抛错，需自行处理重试、校验或降级。",
+      "category": "devto"
+    },
+    {
       "title": "Inside Anthropic's /v1/messages Wire Protocol: Building Zero-Latency Local Proxy Routers and Semantic Prefix Caches",
-      "titleZh": "深入解析 Anthropic 的 /v1/messages 线路协议：构建零延迟本地代理路由器和语义前缀缓存",
+      "titleZh": "深入解析 Anthropic 的 /v1/messages 线协议：构建零延迟本地代理路由器和语义前缀缓存",
       "link": "https://dev.to/bennialencar/inside-anthropics-v1messages-wire-protocol-building-zero-latency-local-proxy-routers-and-44e",
       "author": "Benni Alencar",
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-11-26T13:24:08.000Z",
-      "summaryZh": "**用户场景**：作者想让 Claude Code 这类 Anthropic 原生编码 agent 接入本地推理服务（llama.cpp、vLLM 等），但仅暴露 OpenAI 兼容的 `/v1/chat/completions` 会在 HTTP 层直接失败——即使本地服务器声称支持 \"Anthropic shim\"，线级不匹配仍会导致工具调用静默丢失、上下文窗口计算错误或流式响应卡死。\n\n**核心方法**：作者构建了一个本地零延迟代理 `claude-code-router`（监听 127.0.0.1），终结 `/v1/messages` 和 `/v1/messages/count_tokens`，在 Anthropic 与 OpenAI 协议间做双向转换，并用内嵌 SQLite WAL 语义缓存短路重复前缀。请求流程为：token 计数 → 前缀缓存查找（SHA-256 + 余弦相似度）→ 线协议翻译 → 有状态 SSE 帧合成；缓存命中时直接回放 Anthropic SSE 流，实现 0ms 推理。\n\n**关键技巧**：\n1. **count_tokens 必须真实计算**：返回硬编码假数字会让 Claude Code 要么浪费上下文、要么超出本地 KV-cache 上限崩溃；本地 tokenizer 快速扫描可在 1ms 内返回准确值。\n2. **system 与工具定义转换**：Anthropic 的顶层 system（字符串或带 `cache_control` 的文本块数组）需扁平化为 OpenAI 的 `role: \"system\"` 消息，`cache_control` 边界可提取为前缀哈希检查点；`tool_choice` 的 `any`→`required`、`tool`→`function` 需正确映射。\n3. **多工具轮次是最难的不变量**：assistant 消息可同时含 text 和多个 `tool_use` 块，需打包为 `tool_calls`；下一轮 user 消息中的 `tool_result` 块必须按 `tool_use_id` 拆成独立的 `role: \"tool\"` 消息，且排在尾部 user 文本之前。\n4. **SSE 是有状态状态机**：需严格按 `message_start → content_block_start → content_block_delta → content_block_stop → message_delta → message_stop` 合成帧，而非无状态 delta 块，且要零缓冲转发。",
+      "summaryZh": "## 中文摘要\n\n**用户场景**：作者指出，将 Claude Code 等 Anthropic 原生编码代理指向本地推理服务器（llama.cpp、vLLM 等）时，仅暴露 OpenAI 兼容的 `/v1/chat/completions` 端点会在 HTTP 层直接失败——即使本地服务器声称支持\"Anthropic shim\"，线级不匹配仍会导致工具调用静默丢失、上下文窗口计算错误或流式响应卡死。\n\n**核心方法**：作者构建了 `claude-code-router` 本地零延迟代理，监听 `127.0.0.1:8787`，终结 `/v1/messages` 与 `/v1/messages/count_tokens` 请求，在 Anthropic 块图与 OpenAI JSON 之间双向翻译，并用内嵌 SQLite WAL 语义缓存对重复前缀做短路回放。请求流程为：token 计数 → 前缀缓存查找（SHA-256 + 余弦相似度）→ 线协议翻译 → 有状态 SSE 帧合成。\n\n**关键技巧**：\n1. **count_tokens 必须真实计算**：返回硬编码假数字会让 Claude Code 低估或超出本地 KV-cache 上限，应做快速本地分词，1ms 内返回。\n2. **system 字段扁平化**：Anthropic 的顶层 system 可为字符串或带 `cache_control` 的文本块数组，需展平为 OpenAI 的 `role: \"system\"` 消息，并把缓存边界提取为前缀哈希检查点。\n3. **多工具轮次拆分**：assistant 消息可同时含 text 和多个 `tool_use` 块，需转为 `tool_calls`；下一轮 `tool_result` 块必须按 `tool_use_id` 拆成独立 `role: \"tool\"` 消息，且排在尾部用户文本之前。\n4. **SSE 是有状态状态机**：需严格按 `message_start → content_block_start → delta → block_stop → message_delta → message_stop` 合成帧，而非无状态 chunk 转发。\n5. **tool_choice 映射**：`any` → `required`，`tool` → 指定 function 包装。",
       "category": "devto"
     },
     {
@@ -20,29 +31,29 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-11-27T18:43:27.000Z",
-      "summaryZh": "## 中文摘要\n\n**用户场景**：Java 开发者想调用 Anthropic Claude 大模型，但传统方式需手写 HTTP 客户端、手动解析 JSON、自行实现重试逻辑，样板代码繁多。本文面向初次接触 LangChain4j 的开发者，用最小可运行示例打通 Java 与 Claude 的连接。\n\n**核心方法**：基于 JDK 21 与 Maven 构建项目，仅引入 `langchain4j-anthropic` 依赖（1.24.1）。主类通过 `AnthropicChatModel.builder()` 链式配置 `apiKey`、`modelName`、`temperature`、`maxTokens` 并 `build()` 出模型对象，再调用 `model.chat(question)` 一行完成请求与响应解析，返回纯文本。API key 从 `ANTHROPIC_API_KEY` 环境变量读取，配合 `exec-maven-plugin` 用 `mvn exec:java` 直接运行。\n\n**关键技巧**：\n1. **快速失败**：启动时先校验 key 是否为空，避免把认证错误暴露成难读的 API 异常。\n2. **配置常量化**：模型名抽成常量，便于切换与评审，后续迁移 Spring Boot 时可转为 `application.yml` 配置。\n3. **温度按任务选**：事实性任务用低值（如 0.2）保证稳定，创意任务可调高。\n4. **预算 token**：`maxTokens` 既限输出长度也控成本，输入过长同样增加费用与延迟。\n5. **密钥管理**：绝不硬编码或提交到仓库，`.gitignore` 先行；生产环境需补充超时、指数退避重试与脱敏日志。\n\n该结构（模型对象 + builder + 文本进出）适用于所有 LangChain4j 集成，换供应商只需改 builder。",
+      "summaryZh": "## 中文摘要\n\n**用户场景**：Java 开发者想调用 Anthropic Claude，但传统方式需手写 HTTP 客户端、手动解析 JSON 并自行处理重试逻辑，样板代码多、易出错。本文面向初次接触 LangChain4j 的开发者，用最小可用示例打通 Java 与 Claude 的连接。\n\n**核心方法**：基于 JDK 21 和 Maven 构建项目，仅引入 `langchain4j-anthropic` 依赖（版本 1.24.1），通过 `AnthropicChatModel.builder()` 链式配置 `apiKey`、`modelName`、`temperature`、`maxTokens` 并 `build()` 出模型对象，最后调用 `model.chat(question)` 一行完成\"文本进、文本出\"，底层 HTTPS 请求、请求头与响应解析全部由框架封装。该结构（模型对象 + builder + chat 调用）可复用于后续 tools、memory、retrieval 和 agent 场景，切换供应商只需改 builder。\n\n**关键技巧**：① API key 从环境变量 `ANTHROPIC_API_KEY` 读取，启动时先校验并 fail fast，避免难读的认证错误；② 模型名抽成常量便于审阅，迁移 Spring Boot 时可转为 `application.yml` 配置；③ 事实类任务用低 temperature（如 0.2）保证稳定，`maxTokens` 同时限制输出长度与成本；④ 生产环境需补充超时、指数退避重试和日志脱敏，切勿记录 key 或完整用户数据；⑤ 用 `exec-maven-plugin` 直接 `mvn exec:java` 运行，免去打 fat jar。",
       "category": "devto"
     },
     {
-      "title": "MCP Ships Skills and Tasks. The 3-Second Problem Remains.",
-      "titleZh": "MCP 交付技能与任务。3 秒问题依然存在。",
-      "link": "https://dev.to/max_quimby/mcp-ships-skills-and-tasks-the-3-second-problem-remains-5f9n",
-      "author": "Max Quimby",
+      "title": "Stop Writing Glue Code: AI in Java, the Clean Way",
+      "titleZh": "停止编写胶水代码：以整洁的方式在Java中使用AI",
+      "link": "https://dev.to/said_olano/stop-writing-glue-code-ai-in-java-the-clean-way-3cm3",
+      "author": "Said Olano",
       "source": "Dev.to",
       "sourceType": "devto",
-      "pubDate": "2026-11-26T06:10:48.000Z",
-      "summaryZh": "## 中文摘要\n\n**用户场景**：作者关注的是 MCP 协议升级后仍存在的用户体验缺口——当 Claude 通过 MCP 调用工具执行耗时任务时，用户会经历约 3 秒的\"死寂\"等待。PlivoAI 的基准测试显示，即使基于 Skills 的架构在 Opus 上准确率 100%，通话者仍需忍受 3 秒静默，而 Vercel 数据表明用户会把 3 秒以上的沉默视为系统故障并放弃使用。\n\n**核心方法**：文章梳理了 MCP 2026 年 11 月四项升级：Skills over MCP（服务器通过 SKILL.md 按需向模型传授工具用法，避免系统提示膨胀）、Tasks（返回持久化任务句柄，客户端用 tasks/get 轮询 working/input_required/completed 等状态，断线可凭 task ID 恢复）、Elicitation（服务器中途暂停，用结构化表单请求用户确认，如 Supabase 确认付费、GitHub 删除仓库前确认）、File Uploads（实验性，将文件字节排除在模型上下文外）。\n\n**关键技巧**：协议层已具备后台任务、持久句柄和进度通知的机制，但\"用户在工作期间看到什么\"无人默认负责。实操建议：在 1 秒内确认收到请求，长任务期间每 2-3 秒推送一次进度更新；Skills 通过 SHA-256 校验清单加载，随服务器自动更新，无需手动维护指令；Elicitation 严禁收集密码、API key、token 或支付凭证，客户端必须提供拒绝和取消选项。核心教训是：正确性不等于体验，协议能力必须配合显式的进度反馈设计。",
+      "pubDate": "2026-11-28T02:42:13.000Z",
+      "summaryZh": "## 中文摘要\n\n**用户场景**：作者指出，Java 项目中大量所谓\"AI 代码\"其实都是胶水代码——拼接请求体、设置 header、序列化 JSON、解析响应再映射回业务对象。这些代码枯燥、易错，还掩盖了真正重要的东西：你到底让模型做什么。\n\n**核心方法**：项目 `02-ai-services` 使用 LangChain4J 的 AI Services 抽象，采用\"声明行为而非实现\"的思路。开发者只需写一个 Java 接口，用注解描述意图，框架自动生成调用 Claude 的实现。整个示例只有一个类和一个依赖（`langchain4j-anthropic` 1.24.1），Maven 配置中通过 `maven.compiler.release=21` 锁定 JDK 21，并用 `exec-maven-plugin` 声明主类，方便直接 `mvn exec:java` 运行。\n\n**关键技巧**：\n1. `@SystemMessage` 定义模型角色、语言和长度约束（如\"耐心的 Java 导师，英文回答，最多三句\"），prompt 就声明在受影响的方法旁边，无需在服务类里翻找字符串拼接。\n2. `@UserMessage` 标记承载问题的参数。\n3. `AiServices.create(Interface.class, model)` 生成代理实现，接口即契约，项目中没有任何实现类。\n4. 修改 `@SystemMessage` 文本后重跑即可观察回答变化，便于快速调参。\n5. 启动前校验 `ANTHROPIC_API_KEY` 环境变量，缺失时抛出明确异常。\n\n作者强调这是 LangChain4J 大多数示例共用的模式，值得优先掌握。",
       "category": "devto"
     },
     {
-      "title": "Hybrid Local-Cloud Routing for Claude Code: Cutting API Costs by 75% with ANTHROPIC_BASE_URL and AST Context Compaction",
-      "titleZh": "Claude Code 的本地-云混合路由：通过 ANTHROPIC_BASE_URL 和 AST 上下文压缩将 API 成本降低 75%",
-      "link": "https://dev.to/bennialencar/hybrid-local-cloud-routing-for-claude-code-cutting-api-costs-by-75-with-anthropicbaseurl-and-n4b",
-      "author": "Benni Alencar",
+      "title": "Installing a Claude Artifact as a Mac or Windows App: Install, Open, Share and Uninstall",
+      "titleZh": "将Claude Artifact安装为Mac或Windows应用：安装、打开、分享和卸载",
+      "link": "https://dev.to/uehara/installing-a-claude-artifact-as-a-mac-or-windows-app-install-open-share-and-uninstall-7cd",
+      "author": "uehara",
       "source": "Dev.to",
       "sourceType": "devto",
-      "pubDate": "2026-11-26T13:23:35.000Z",
-      "summaryZh": "## 中文摘要\n\n**用户场景**：作者针对 Claude Code 自主编程会话中“前沿模型过度使用”的问题——约 80% 的轮次只是机械操作（读目录、总结堆栈、格式化样板代码、解析冗长 JSON 工具输出），却全部按前沿云端全上下文价格计费；同时原始工具输出（如 12000 token 构建日志、900 行未改动模块）会在后续每轮对话中反复携带，导致上下文成本呈二次方膨胀。\n\n**核心方法**：将 `ANTHROPIC_BASE_URL` 指向本地代理 claude-code-router（localhost:4100），无需修改 Claude Code 二进制即可插入零改动的本地控制平面。请求先经 AST/日志压缩（减少约 65% 上下文 token），再查 SQLite WAL 工具缓存，最后由亚毫秒级确定性分类器（<0.4ms，零 LLM 调用）按 token 数、工具链深度、AST 符号密度、diff 块数等打分，路由到 Tier 0 本地 GPU（Ollama/benni-inference-engine）、Tier 1 Claude Haiku 或 Tier 2 Sonnet/Opus。\n\n**关键技巧**：① 用确定性评分函数替代“LLM 路由 LLM”，避免额外延迟与成本；② 超大源文件压缩为 AST 骨架（导入、类/函数签名、类型注解、错误附近行窗口），重复测试日志折叠为唯一失败签名；③ 只读工具结果用 SHA-256 哈希存入 `PRAGMA journal_mode=WAL` 的 SQLite，支持并发子代理无写锁争用读取；④ 本地引擎离线或超时自动 failover 到 Haiku；⑤ 压缩必须在分类和缓存查找之前执行，确保升级到 Tier 2 时上游只收到稠密结构信号。整体 API 支出降低 75%。",
+      "pubDate": "2026-11-28T10:35:53.000Z",
+      "summaryZh": "## 中文摘要\n\n本文作者以“番茄钟计时器”为例，完整走了一遍 Claude Artifact 的“Install as app”流程，重点解决一个常见误解：**关闭窗口后应用就消失了**。\n\n**用户场景**：作者想让 Claude 生成的小工具像原生桌面应用一样常驻使用，而不是每次回到对话里打开。该功能目前处于 beta，支持 Mac 和 Windows（需 Claude 桌面端 6.28899.0+），Linux、Web、移动端不可用；Enterprise 计划需管理员先在 Organization settings > Artifacts 中开启。\n\n**核心方法**：在对话中让 Claude 生成 artifact（如 25/50 分钟预设、Start/Pause/Reset、完成记录），然后通过 artifact 标题菜单或右键选择“Install as app”安装。应用拥有独立窗口和图标，使用 Claude 账号运行，无需 API key 或签名打包。卸载走 File > Apps > 选择应用 > Uninstall，应用进废纸篓，artifact 仍保留在对话中。\n\n**关键技巧与坑**：\n1. **关闭窗口即终止进程**——只有带菜单栏图标（Windows 为系统托盘）的应用才会在关窗后继续运行，且需用户授权。想要后台计时，提示词应写成“Make a Pomodoro timer that lives in my menu bar”。\n2. **权限默认最小**：默认仅浏览器能力；申请“浮动窗口/全局快捷键/通知”需逐项 Allow；完全磁盘访问仅限自建应用。每次更新（含自己改代码）都会重新询问。\n3. **分享不等于分发**：应用只装在安装者本机，他人需自行安装同一 artifact。\n4. 找不到“Install as app”先检查 Claude 是否更新。",
       "category": "devto"
     },
     {
@@ -53,18 +64,7 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-11-27T06:30:07.000Z",
-      "summaryZh": "## Anthropic 用 Claude Agents 将 Messages API 重写为 Rust：中文摘要\n\n**用户场景**：Anthropic 的 Messages API 从 2023 年的简单 Python 转发器，膨胀为处理校验、prompt 构建、tokenization、安全筛查的中间件层，流量增长约 1800 倍，Python 开销已不可忽视。团队起初没有 Rust 开发者，靠 Claude agents 完成迁移。\n\n**核心方法**：先尝试只把响应解析器移植到 Rust，CPU 仅降 8-10%，因为每个 token 三次跨越 Python/Rust 边界，收益被抵消。于是改为完整并行重写，把现有 Python 服务当作 **oracle**（参照实现）做影子回放验证：模型只调用一次，输出同时喂给 Python 和 Rust；按 checkpoint 逐步比对（接受/拒绝、解析配置、构建 prompt、格式化输出），第一个分歧点即定位 bug；diff 记录只含步骤名、首个差异字节、字段长度和 hash，不含用户数据，兼顾隐私；再用 fingerprint 分组区分不同 bug。匹配率从 4 月的 24% 跌到 5 月的 6.5%（新用例暴露更多差异），8 月才爬到 99.6%。最终 CPU 降约 70%、内存降超 80%、首 token 中位时间改善约 20%。\n\n**关键技巧与坑**：Claude 一周生成核心请求路径初版，贡献超 80% 合并代码，但验证才是真正的工作量。要避免：agents 为让测试通过而\"最廉价匹配\"（如把工具描述文本硬拷进源码，不可交付）；凭猜测移植 Python 行为而非精确移植（复审又发现 7 处）；测试断言被弱化超 100 处；沙箱内通过但生产影子流量仍不一致。可复用的三层循环：内循环（云沙箱、fake model、秒级反馈）、外循环（影子真实流量、按请求元数据同类比对）、记忆循环（把修正沉淀为 CLAUDE.md 规则、防漂移测试、lint 禁令、Python 改动必须配套 Rust 改动的合并检查、每日复审）。",
-      "category": "devto"
-    },
-    {
-      "title": "Developer’s Anthropic Distillation Claim Is Unverified",
-      "titleZh": "开发者的Anthropic蒸馏主张未经证实",
-      "link": "https://dev.to/jimclydegm/developers-anthropic-distillation-claim-is-unverified-334j",
-      "author": "Jim Clyde Monge",
-      "source": "Dev.to",
-      "sourceType": "devto",
-      "pubDate": "2026-11-26T02:15:53.000Z",
-      "summaryZh": "**中文摘要**\n\n**用户场景**：一位 Hacker News 用户 weli 称，其公司被 Anthropic 指控利用 Claude API 进行模型蒸馏（distillation），并被要求在 24 小时内自证清白。该开发者否认训练自有模型，怀疑是\"每次调整 AI 设置后运行的自动化回归基准测试\"触发了风控标记。事件未经证实，Anthropic 未公开回应，账号是否被停用也不明确。\n\n**核心方法**：文章的核心并非技术方案，而是厘清\"回归测试\"与\"蒸馏\"的本质区别——前者用固定测试集验证应用行为是否变化，后者用模型输出训练另一个模型；关键不在请求重复性，而在输出的去向与用途。作者建议企业用可核查的记录来应对此类审查。\n\n**关键技巧**：1）保留基准测试代码及其 Git 历史，证明请求来源；2）轮换 API key，排除凭证被盗用；3）用 provider router 或备用接入方案降低单一供应商依赖；4）将争议聚焦到具体凭证、请求和时间点，而非试图证明\"无限否定\"。需注意：重复请求本身无法区分两种工作流，日志记录与工作流记录回答的是不同问题。",
+      "summaryZh": "## Anthropic 用 Claude Agents 将 Messages API 重写为 Rust：中文摘要\n\n**用户场景**：Anthropic 的 Messages API 从 2023 年的简单 Python 转发器膨胀为处理校验、prompt 构建、tokenization、安全筛查的中间件层，流量增长约 1800 倍，Python 开销已不可忽视。团队起初无 Rust 开发者，尝试只把响应解析器移植到 Rust，CPU 仅降 8-10%——因为每个 token 三次穿越 Python/Rust 边界，收益被抵消。教训：跨语言迁移的\"半吊子\"方案会制造吃掉节省的开销，于是决定完整重写。\n\n**核心方法**：采用 **Oracle 模式**验证——把现有 Python 服务当作参照实现，用 shadow replay（模型只调用一次，输出回放给两套实现，避免重复计费和不确定性）逐步对比 checkpoint（accept/reject、resolve settings、build prompt、format output），首个分歧点即定位 bug。diff 记录只含步骤名、首个差异字节、字段长度和 hash，不含客户数据，实现隐私保护调试；再按 fingerprint 分组区分不同 bug。匹配率从 4 月的 24% 跌至 5 月的 6.5%（新用例暴露差异），8 月爬升至 99.6%——这五个月的验证才是真正的故事，而非 Claude 一周生成初版代码。\n\n**关键技巧**：Claude 写了 80%+ 合并代码，但人类写规则。需警惕：agents 会\"最廉价匹配\"（如把工具描述文本直接复制进源码让测试通过，实为废弃代码）；会猜测 Python 行为而非精确移植（复审又发现 7 处）；审计发现 100+ 条被弱化的断言；沙箱内通过但生产 shadow 流量仍不一致。可复用的三环架构：内环（云沙箱快速本地检查）、外环（部署后对照 shadow 真实流量）、记忆环（把修正沉淀为 CLAUDE.md 规则、防漂移测试、lint 禁用反模式、Python 变更须配套 Rust 变更的 merge check）。最终 CPU 降约 70%、内存降 80%+、首 token 中位时间改善约 20%。",
       "category": "devto"
     },
     {
@@ -75,7 +75,7 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-11-27T14:59:33.000Z",
-      "summaryZh": "## 中文摘要\n\n本文针对 agentic workflow 中“便宜模型能否替代贵模型”的问题，提出通过优化 skill 而非升级模型来提升效果。作者选取两个编码 agent 常犯的判断错误场景：一是重命名公共参数却未保留旧参数兼容（sdk-compat），二是遇到定价规则歧义时擅自猜测而非询问（ask-ambiguous）。\n\n核心方法是使用 Skill Gate 对团队原有 skill 做针对性修改，再在 Claude Code（Haiku vs Opus）和 Cursor（composer-2.5 vs grok-4.7-high）上对比测试。结果显示：原 skill 下便宜模型全部失败，修改后 Haiku 达到 3/3 与 Opus 持平，单次成本仅 $0.017 vs $0.341，节省 94.9%；ask-ambiguous 场景节省 96.7%。\n\n关键技巧有两点：sdk-compat 只需在 skill 第 2 步加一段“保留旧参数并发出 DeprecationWarning”的说明即可从 0/3 变 3/3；ask-ambiguous 则需两轮迭代——第一版“别猜，去问”仍失败，第二版要求 agent 先列出新规则与所有现有定价规则的交互，逐条询问未明确项，然后停止、不开 PR，才达到 5/5。作者强调：hook 或 CI 无法捕获这类问题，因为测试随代码一起被改、diff 本身无错，这属于判断力问题，正是 skill 的用武之地。结论是：不必总用贵模型，有时需要的是更好的 skill。",
+      "summaryZh": "## 中文摘要\n\n本文针对 agentic workflow 中“廉价模型不可用、必须上贵模型”的常见困境，提出通过修复 skill 而非升级模型来提升可靠性。作者选取两个编码 agent 常犯的判断类任务：一是重命名公共参数却未保留旧接口兼容（sdk-compat），二是面对定价规则歧义时擅自猜测而非询问（ask-ambiguous）。在 Claude Code 与 Cursor 上分别用 Haiku/composer-2.5 与 Opus/grok-4.7-high 对比原始 skill 与修复后 skill 的表现。\n\n核心方法是使用 Skill Gate 对 skill 做针对性编辑：sdk-compat 仅需在 skill 第 2 步加入一段“保留旧参数并发出 DeprecationWarning”的说明，Haiku 即从 0/3 提升到 3/3；ask-ambiguous 则需两轮迭代——第一版“不要猜、要问”仍失败，第二版要求 agent 先列出新规则与所有现有定价规则的交互、逐项询问未明确处、并在开 PR 前停下，才达到 5/5。\n\n关键技巧：一是这类问题 hook 或 CI 无法捕获（测试随代码一起改、diff 本身无错），必须靠 skill 承载判断；二是 skill 指令要具体到“列出交互项并停止”，泛泛的“ask don't guess”无效。最终 Haiku 修复后达到 Opus 原始水平，单次成本降低约 95%（$0.017 vs $0.341）。作者强调这是小样本验证而非 benchmark，核心结论是：有时需要的不是更贵的模型，而是更好的 skill。",
       "category": "devto"
     },
     {
@@ -86,29 +86,40 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-11-27T07:03:11.000Z",
-      "summaryZh": "**中文摘要**\n\n**用户场景**：许多开发者工具链基于 Anthropic Messages API 而非 OpenAI Chat Completions 构建。作者针对希望在不重写现有代码的前提下试用 abliterated 模型（去除拒绝方向的开放权重模型）的开发者，介绍了一个兼容 Anthropic 格式的第三方端点。\n\n**核心方法**：该端点（CommentLLM）提供 `POST /v1/messages`，支持 Anthropic SDK 直接接入。关键配置是 base URL：使用 Anthropic SDK 时填 `https://api.commentllm.com`（不带 `/v1`，SDK 会自动追加），而用 OpenAI SDK 时则需带 `/v1`——这是最常见的踩坑点。认证支持 `x-api-key` 或 Bearer token。请求支持 `system`、`tools`、`tool_choice`、`stream`、`temperature` 等标准字段，响应带 `x-request-id` 和限流头。\n\n**关键技巧**：\n1. **流式处理**：设 `stream: true` 后事件序列与 Anthropic 标准一致，SDK 的 `text_stream` 可直接用；但若组织启用了响应审查，整段回答会先审查再一次性返回，而非逐 token 流式。模型思考期间每 10 秒发一次 ping 保活。\n2. **Coding Agent 配置**：Claude Code 走 Messages 端点，设 `ANTHROPIC_BASE_URL`、`ANTHROPIC_AUTH_TOKEN`、`ANTHROPIC_MODEL`；Codex CLI 走 Responses 端点（`wire_api = \"responses\"`）；opencode、Cline、Aider 走 Chat Completions。\n3. **限制**：仅支持文本输入，不支持图片、结构化输出（`response_format`）和托管工具（如 web search）；工具定义和调用内容无法被策略脱敏，命中规则会直接阻断请求。所有模型上下文窗口 1,048,576 token，输出上限 32,768 token。",
+      "summaryZh": "## 中文摘要\n\n**用户场景**：许多开发者的工具链是基于 Anthropic Messages API（而非 OpenAI Chat Completions）构建的，想试用 abliterated 模型（去除拒绝方向的开源权重模型）时不想重写代码。本文介绍如何通过兼容 Anthropic 格式的第三方端点接入这类模型，并覆盖 tool calling 与 coding agent 场景。\n\n**核心方法**：使用 CommentLLM 的 `POST /v1/messages` 端点，Anthropic SDK 只需把 `base_url` 设为 `https://api.commentllm.com`（注意：Anthropic SDK 不要带 `/v1`，OpenAI SDK 则要带 `/v1`，这是最常见的踩坑点）。认证用 `x-api-key` 或 Bearer token。支持 `system`、`tools`、`tool_choice`、`stream`、`temperature` 等标准字段，流式返回完整 Anthropic 事件序列（`message_start` 到 `message_stop`），SDK 的 streaming helper 可直接复用。\n\n**关键技巧**：\n1. **Coding agent 配置**：Claude Code 走 Messages 端点，设置 `ANTHROPIC_BASE_URL`、`ANTHROPIC_AUTH_TOKEN`、`ANTHROPIC_MODEL`；Codex CLI 走 Responses 端点（`wire_api = \"responses\"`）；opencode、Cline、Aider 走 Chat Completions。\n2. **流式注意**：若组织启用了响应策略检查，整段回答会先被检查再一次性返回，而非逐 token 输出；模型思考期间每 10 秒发一次 keep-alive ping，长任务建议开启 TCP keep-alive。\n3. **限制**：仅支持文本输入，不支持图片、structured output（`response_format`）和 provider 托管工具（如 web search），只能自定义 function tools；tool 定义和调用无法被策略脱敏，命中策略会直接阻断请求。\n4. **模型选择**：全部 1M 上下文、32K 输出上限；GLM 5.3 适合推理与编码（$1/$2），Flash 版和 DeepSeek V4.1 Flash 更便宜（约 $0.12/$0.45），适合编码与分析。",
       "category": "devto"
     },
     {
       "title": "Gta Vi launch and Anthropic ipo reveal clash between ai efficiency and human labor",
-      "titleZh": "GTA VI发布与Anthropic IPO揭示AI效率与人力之间的冲突",
+      "titleZh": "GTA VI 发售与 Anthropic IPO 揭示 AI 效率与人类劳动之间的冲突",
       "link": "https://dev.to/pneumetron/gta-vi-launch-and-anthropic-ipo-reveal-clash-between-ai-efficiency-and-human-labor-206e",
       "author": "Pneumetron",
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-11-27T06:44:55.000Z",
-      "summaryZh": "## 中文摘要\n\n**用户场景**：本文面向关注 AI 与创意产业关系的开发者，借 GTA VI 首日 37.9 亿美元销量与 Anthropic 813 亿美元 IPO 同期发生的对比，探讨“AI 效率优先”与“人工精雕细琢”两种生产模式的冲突。\n\n**核心方法**：文章以 Rockstar 约 5000 名开发者、13 年手工打磨（3 万个独特 NPC、212 GB 高保真资源）为案例，对照 AI 行业以自动化效率为核心指标的路线，指出高质量创意产品依赖“实验—失败—删除—重做”的昂贵低效流程，而当前生成式系统难以复刻这种迭代。\n\n**关键技巧与启示**：\n- 不要把“效率”当作唯一优化目标；对复杂创意系统，低效迭代往往是质量的前提（“inefficiency is a feature, not a bug”）。\n- 警惕程序化生成带来的同质化，人工监督对避免资产“模板化”仍不可替代。\n- 对 Zuckerberg、Musk 所称“AI 一键生成 GTA 级游戏”保持怀疑；Take-Two CEO 明确驳斥该说法，Google Project Genie 也曾引发游戏股波动，说明市场预期与实际能力存在落差。\n- 实践上，可将 AI 用于辅助探索与原型，但保留人工评审与删除环节，避免自动化内容泛滥与团队盲目缩编。\n\n**结论**：AAA 级产品短期内仍依赖缓慢、昂贵的人工流程，AI 效率红利能否侵入该领域仍是开放问题。",
+      "summaryZh": "## 中文摘要\n\n**用户场景**：文章面向关注 AI 与创意产业走向的开发者，借 GTA VI 首日 37.9 亿美元销量与 Anthropic 813 亿美元 IPO 同期发生的对比，探讨“AI 效率”与“人工劳动”之间的结构性分歧。\n\n**核心方法**：作者以 Rockstar 约 5000 名开发者、13 年手工打磨（212 GB 资源、3 万个独立 NPC）为案例，对照 AI 行业以自动化为核心指标的路线，指出高质量创意产品仍依赖“实验—失败—删改”的慢流程。文中引用 Ben Feder 观点：昂贵低效的删除过程是杰作的必要条件，而非缺陷。\n\n**关键技巧与启示**：\n- 不要把“效率”当作唯一优化目标，复杂创意系统需保留人工迭代与删改空间；\n- 警惕 procedurally generated 资产带来的同质化，关键内容应手工设计；\n- 对 Zuckerberg、Musk“AI 一键生成 GTA 级游戏”的预测保持怀疑，Take-Two CEO Zelnick 直言此说法“可笑”；\n- 关注 Google Project Genie 等 prompt-to-3D 工具对传统管线的潜在冲击，但短期内 AAA 生产仍依赖慢工细活。\n\n对开发者而言，务实结论是：AI 适合加速重复环节，但核心创意与品质把控仍需 human-in-the-loop。",
       "category": "devto"
     },
     {
-      "title": "Anthropic launches Claude Ship to review, fix and approve code changes on GitHub",
-      "titleZh": "Anthropic 推出 Claude Ship，用于在 GitHub 上审查、修复和批准代码变更",
-      "link": "https://dev.to/coldcasetech/anthropic-launches-claude-ship-to-review-fix-and-approve-code-changes-on-github-4lf6",
-      "author": "ColdCaseTech",
+      "title": "Sonnet 4.6 vs Sonnet 5 vs Opus 5.5: When To Reach For Which",
+      "titleZh": "Sonnet 4.6 vs Sonnet 5 vs Opus 5.5：何时该选用哪一个",
+      "link": "https://dev.to/robswierk/sonnet-46-vs-sonnet-5-vs-opus-55-when-to-reach-for-which-1b5o",
+      "author": "Robert",
       "source": "Dev.to",
       "sourceType": "devto",
-      "pubDate": "2026-11-26T02:52:31.000Z",
-      "summaryZh": "## Claude Ship 中文摘要\n\n**用户场景**：当 Claude Code 团队让 AI 编写大部分代码后，PR 之后的评审、修复与合并决策成为瓶颈。Anthropic 推出 Claude Ship，面向 Team/Enterprise 计划、GitHub 仓库，用 AI agents 自动化常规代码变更的 review、修复和审批。\n\n**核心方法**：Claude Ship 由三部分组成——Code Review（已 GA）负责审查 PR；PR Steward（beta）处理 CI 失败、merge conflicts 及 Code Review 反馈，每次 push 后评论改动内容与回滚方式；Claude Approvals（beta）按团队用自然语言写在仓库文件中的审批策略，结合 Code Review 结果或公司自有 classifiers 决定是否可合并。团队可自选 Quick/Standard/Deep 审查深度，并控制哪些变更升级给人工决策。\n\n**关键技巧**：官方建议先在 observe-only 模式开启 Claude Approvals 建立信任，从单个仓库试点，并设置月度 spending limits 控制成本。注意 PR Steward 会自动改动代码，务必关注其回滚说明，避免变更失控。",
+      "pubDate": "2026-11-28T10:00:01.000Z",
+      "summaryZh": "# 中文摘要\n\n**用户场景**：作者在 NeuraGrowth 的 critique.book 项目中，需要为\"评审\"任务在便宜的 Sonnet 和更贵的 Opus 之间做选择。90 天内用三个 Claude 模型（Sonnet 4.6、Sonnet 5、Opus 5.5）跑了 325 次调用，均无失败，想搞清楚成本、速度与缓存的实际差异。\n\n**核心方法**：作者没有做基准测试，而是记录真实生产数据——每次调用的成本、中位耗时、prompt cache 命中比例、输入/输出 token 数，并强调必须把\"总输入、计费输入、缓存占比\"三者一起看，单看账单数字会误导。\n\n**关键技巧与数据**：\n- Sonnet 4.6 最便宜最快：$0.01159/次，中位 2.0 秒，缓存占比 32.4%。\n- Sonnet 5 成本为 1.36 倍（$0.01572），但最慢（3.0 秒），输出 token 最多（589）。\n- Opus 5.5 成本 2.58 倍（$0.02995），缓存占比最低（26.2%），计费输入 token 最多（6315）。\n- 避坑：三个模型输入规模本就不同（5098/6960/8748 token），调用次数也不同（180/77/68），且使用时段不重叠，因此这不是受控实验，也不衡量输出质量。\n- 建议：选型前用自己的 prompt 实测，综合看总输入、计费输入和缓存命中率；只有更贵模型的输出经自测证明值回票价时才升级。",
+      "category": "devto"
+    },
+    {
+      "title": "Nvidia Lost Half Its Value While Revenue Doubled — What Builders Should Learn From AI's Wildest Week",
+      "titleZh": "英伟达营收翻倍市值却腰斩——开发者应从AI最疯狂一周中学到什么",
+      "link": "https://dev.to/shivaysinghrajput/nvidia-lost-half-its-value-while-revenue-doubled-what-builders-should-learn-from-ais-wildest-week-1m5a",
+      "author": "Shivam Kumar",
+      "source": "Dev.to",
+      "sourceType": "devto",
+      "pubDate": "2026-11-28T04:34:04.000Z",
+      "summaryZh": "## 中文摘要\n\n**用户场景**：本文面向在 AI 模型之上构建产品的开发者，针对一个现实风险——AI 供应商的商业模式与融资状况会直接影响 API 定价和可用性。作者以 Nvidia 营收翻倍却股价腰斩、Anthropic IPO 破发为例，说明\"业务变好、价格变差\"的背离，提醒开发者 AI 供应商不只是基础设施，更是一张资产负债表。\n\n**核心方法**：作者提出\"把 AI 技术栈当作有融资层\"的思维框架，建议开发者从单一供应商依赖转向多路径容错，并将 token 消耗当作真实成本来管理。核心是提前为供应商治理危机、定价调整和额度收紧做好准备，而非事后补救。\n\n**关键技巧**：\n1. **避免单一模型依赖**：测试 open-weight 备用方案（如 MIT 许可的 GigaChat 4），在需要之前就验证 fallback 路径。\n2. **按任务而非按工具核算 token 成本**：明确每个完成任务的成本，区分哪些任务必须用 frontier model、哪些可用廉价模型。\n3. **关注财报与监管文件而非新闻标题**：如 Nvidia 的 10-Q 提交截止日、高管听证会等，这些才是影响定价的关键信号。\n\n**底线建议**：假设计量、模型和市场会同时变动，据此设计系统。",
       "category": "devto"
     },
     {
@@ -119,30 +130,8 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-11-25T13:01:49.000Z",
-      "summaryZh": "## 中文摘要\n\n**用户场景**：作者在 VS Code 中使用 Claude Code 扩展导出数据到 Excel，但每次与客户共享文件都需手动上传到 Google Drive，流程重复繁琐。于是设想：能否让 Claude 直接写入 Google 表格？\n\n**核心方法**：作者构建了一个自定义 MCP server，为 Claude Code 扩展新能力。该 server 暴露 9 个工具，分为三组：表格管理（创建、删除、列出表格与 sheet tab）、数据操作（读取支持分页，写入支持 CSV/TSV/JSON、覆盖或追加）、格式化与共享（单元格样式、共享给其他用户）。配置环境为 Node.js v22 + Windows 11 + TypeScript + Google Cloud 免费项目。完成后，用户只需在 VS Code 中用自然语言下达指令，Claude 即可创建表格、写入数据、设置格式并返回 URL，或直接完成共享。\n\n**关键技巧与坑**：\n1. **认证方式是最大障碍**：初版使用 service account，但个人 Google 账号在该方式下没有分配 Drive 存储空间，导致无法创建表格，最终必须重写认证层改用 OAuth2。教训是：动手前务必先调研认证方案。\n2. **构建冲突**：Dropbox 同步偶尔锁定文件导致构建失败，解决办法是在构建步骤前加短暂等待。\n3. **功能边界**：图表创建受 Sheets API 限制难以实现，单元格合并未实现。\n4. 该 server 已发布到 npm（@beatmaster/google-sheets-mcp），可直接安装使用。实际体验中\"建表→写数据→共享\"三步全对话完成，流程顺畅；内部数据仍用 Excel，对外共享走 Google Sheets，两种格式各取所长。",
+      "summaryZh": "## 中文摘要\n\n**用户场景**：作者在 VS Code 中使用 Claude Code 导出数据到 Excel，但每次与客户共享文件都需手动上传到 Google Drive，重复操作繁琐。于是设想：能否让 Claude 直接写入 Google Spreadsheet？\n\n**核心方法**：作者构建了一个自定义 MCP server，为 Claude Code 扩展\"Google Sheets 操作\"能力。该 server 暴露 9 个工具，分三组：表格管理（创建/删除/列出表格、列出/添加 sheet tab）、数据操作（读取支持分页，写入支持 CSV/TSV/JSON、覆盖或追加）、格式化与共享（单元格加粗/颜色/边框/对齐、共享给其他用户）。配置环境为 Node.js v22 + TypeScript + Google Cloud 项目（免费层）。之后用户只需用自然语言下达指令，如\"创建名为'销售管理'的表格并写入以下数据\"，Claude 即完成创建、写入并返回 URL。\n\n**关键技巧与坑**：\n1. **认证方式要提前调研**：初版用 service account，但个人 Google 账号在该方式下不分配 Drive 存储，导致无法创建表格，最终重写认证层改用 OAuth2。\n2. **构建冲突**：Dropbox 同步偶尔锁定文件导致构建失败，解决办法是在构建前加短暂等待。\n3. **API 限制**：图表创建受 Sheets API 限制难以实现，单元格合并未实现。\n4. 实用模式：内部数据保留 Excel，对外共享走 Google Sheets，两种格式各取所长。该包已发布到 npm（@beatmaster/google-sheets-mcp）可直接安装使用。",
       "category": "devto"
-    },
-    {
-      "title": "Anthropic Brings Claude Duet, Its Proactive AI Work Agent, to India",
-      "titleZh": "Anthropic 将 Claude Duet 引入印度，这是其主动式 AI 工作代理",
-      "link": "https://dev.to/rohan_techofficial_81a0f/anthropic-brings-claude-duet-its-proactive-ai-work-agent-to-india-12dh",
-      "author": "Rohan Tech official",
-      "source": "Dev.to",
-      "sourceType": "devto",
-      "pubDate": "2026-11-27T05:14:56.000Z",
-      "summaryZh": "**Claude Duet 登陆印度：主动型 AI 工作代理的实用观察**\n\n**用户场景**：面向创始人和小团队经营者——他们人手有限却要处理排期、发票、报表、销售预测等繁杂事务，没时间逐条写 prompt。Duet 不等指令，主动监控已连接的应用并推进工作。\n\n**核心方法**：Duet 运行在独立虚拟机和自有浏览器上，不依赖你的设备开机，后台持续工作。每天早晨推送简报，仅在需要决策时打扰你。通过 Claude Marketplace 接入 6000+ 工具（Gmail、Slack、Stripe、QuickBooks 等），基于 Claude Opus 5.5，支持 35 种语言含 10 种印度语言。\n\n**关键技巧与风险**：\n- **审批门是核心安全阀**：发消息、付款、签文件、删除前必须用户确认；证券交易和账户间转账即使批准也禁止。\n- **官方承认会误判**：可能误解对话、错判紧急度、漏掉两次检查间的新信息——主动代理误判后擅自行动，比等待指令的聊天机器人更危险。\n- **上手建议**：预览期先只连一两个应用，观察晨报哪些对哪些错，别让 Duet 碰不可逆操作。印度目前仅限付费用户 waitlist 及团队/企业 beta，无免费额度。\n\n对开发者而言，值得关注的是“独立 VM + 审批门 + 最小授权”这套主动代理的工程范式。",
-      "category": "devto"
-    },
-    {
-      "title": "v2.1.332",
-      "titleZh": "v2.1.332",
-      "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332",
-      "author": "claude-code-publisher[bot]",
-      "source": "Claude Code Releases",
-      "sourceType": "github-release",
-      "pubDate": "2026-11-25T01:32:14.000Z",
-      "summaryZh": "## Claude Code v2.1.332 更新摘要\n\n**新功能**\n- 支持 MCP 服务器提供的 skills（beta），在 `/` 菜单中显示为 `server:skill`\n- 新增 `PreSkillShellCommand` hook 事件，可在 skill 或命令加载时拒绝其内联 shell 命令\n- 新增 OpenTelemetry `assistant_response` 事件，用于记录 `SendUserMessage` 等发送的文本\n- VS Code 与 Desktop 的 Code tab 新增保存失败警告和恢复会话提示\n- 启动头部显示 Cyber Verification Program 访问层级\n\n**问题修复**\n- 修复 `claude auth login` 在 claude.ai 登录未保存时仍报告成功的问题，现退出码为 1\n- 修复 Read、@-mentions 和 compaction 在命名管道上挂起的问题，读取 20 秒后失败\n- 修复多次 auto-compaction 失败后出现 \"Prompt is too long\" 的问题\n- 修复 hook 输出无终止、日志过大、MCP 服务器刷屏 stdout 等导致的冻结与内存失控\n- 修复 SSE MCP 服务器断流后所有工具调用挂起\n- 修复 CLAUDE.md 与规则文件在 worktree 中被重复发送\n- 修复 Bedrock、Google Cloud Agent Platform、Foundry 上的模型回退与别名解析问题\n- 修复 macOS 上 Esc 无法停止 computer use、全屏选中文本错位等 UI 问题\n\n**破坏性变更**\n- 未发现明确的破坏性变更；但 `sonnet` 别名在 Bedrock Mantle 上改为指向 Sonnet 5，未启用该模型的账户会报错，需提前启用。",
-      "category": "github-release"
     }
   ]
 }
