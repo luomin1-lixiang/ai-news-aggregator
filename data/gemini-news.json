@@ -1,70 +1,57 @@
 {
-  "lastUpdated": "2026-12-03T19:09:40.571Z",
+  "lastUpdated": "2026-12-08T05:54:23.910Z",
   "items": [
     {
-      "title": "Googlebook’s December update makes organizing, multitasking, and gaming easier.",
-      "link": "https://blog.google/products-and-platforms/devices/googlebook/december-2026-update/",
-      "description": "Googlebook's December update boosts multitasking with smoother virtual desks, pinned sidebar folders, and Game Controls. See what's new.",
-      "content": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/social_share_Googlebook_desktop.max-600x600.format-webp.webp\">Googlebook's December update boosts multitasking with smoother virtual desks, pinned sidebar folders, and Game Controls. See what's new.",
-      "author": "Alexander Kuscher",
+      "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
+      "link": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+      "description": "Google is launching a new 5-Day AI Evaluation Intensive course with Kaggle, and registration is now open.",
+      "content": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Kaggle_Technical-Overlay_Benchm.max-600x600.format-webp.webp\">Google is launching a new 5-Day AI Evaluation Intensive course with Kaggle, and registration is now open.",
+      "author": "Anant Nawalgaria",
       "source": "Google Blog",
       "sourceType": "gemini",
       "category": "gemini-blog",
-      "pubDate": "Thu, 03 Dec 2026 18:30:00 +0000",
-      "titleZh": "Googlebook 12 月更新让",
-      "descriptionZh": "Googlebook 发布十二月更新，重点强化多任务处理体验。此次更新带来更流畅的虚拟桌面切换，使用户在不同工作区之间移动更顺滑；侧边栏文件夹支持固定，便于快速访问常用文件与目录；同时加入 Game Controls，为游戏场景提供专门控制能力。整体来看，这次更新围绕效率与场景化体验展开：虚拟桌面优化适合多窗口并行工作，固定侧边栏文件夹提升文件组织与访问效率，Game Controls 则扩展了设备在娱乐场景下的可用性。原文仅给出功能概览，未展开具体技术实现细节。"
+      "pubDate": "Mon, 07 Dec 2026 18:00:00 +0000",
+      "titleZh": "加入 Google 与 Kaggle 全新 AI 评估强化课程",
+      "descriptionZh": "Google 宣布与 Kaggle 合作推出为期五天的“AI Evaluation Intensive”强化课程，并已开放报名。该公告的核心信息是课程发布与注册启动，表明双方将围绕 AI 评估开展短期集中培训。原文未披露课程大纲、讲师阵容、具体技术内容、创新点、适用人群、时间安排及费用等细节，因此无法进一步展开其技术原理和应用场景分析。从主题看，AI 评估通常涉及对模型能力、可靠性、安全性及实际表现的系统衡量，是模型开发与部署中的重要环节；该课程可能面向希望提升 AI 评估能力的开发者、研究者或从业者，但具体影响仍需以官方后续信息为准。"
     },
     {
-      "title": "Try Pillowfort, an experimental game creation tool built with game creators",
-      "link": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/",
-      "description": "Pillowfort is an experimental canvas from Google Labs for building, iterating on and exporting playable 2D and 3D games.",
-      "content": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/thumbnail_pillowfort_still.max-600x600.format-webp.webp\">Pillowfort is an experimental canvas from Google Labs for building, iterating on and exporting playable 2D and 3D games.",
-      "author": "Elliott Breece",
+      "title": "Fitbit Edge adds smarter workout controls, automatic bedtime mode, and more.",
+      "link": "https://blog.google/products-and-platforms/devices/fitbit/fitbit-edge-december-2026-update/",
+      "description": "Google updates Fitbit Edge with smarter workout controls, auto-bedtime mode, and custom themes. Get the details on what's new.",
+      "content": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/social_share_Active_Obsidian_Ru.max-600x600.format-webp.webp\">Google updates Fitbit Edge with smarter workout controls, auto-bedtime mode, and custom themes. Get the details on what's new.",
+      "author": "Alina Munteanu",
       "source": "Google Blog",
       "sourceType": "gemini",
       "category": "gemini-blog",
-      "pubDate": "Thu, 03 Dec 2026 18:00:00 +0000",
-      "titleZh": "试试 Pillowfort：一款与游戏创作者共同打造的游戏创作实验工具",
-      "descriptionZh": "Pillowfort是Google Labs推出的实验性画布工具，定位为面向可玩2D和3D游戏的一体化创作与实验环境。根据目前提供的简介，用户可以在其中构建游戏、反复迭代，并将作品导出为可玩的2D或3D游戏。其背景是Google Labs对实验性创作工具的探索，强调从想法到可玩原型的闭环，而非单纯的素材编辑或演示工具。\n\n核心技术原理与具体创新点原文未展开，因此无法确认其渲染、编辑、交互或导出机制；但从产品表述看，关键价值在于将“构建—迭代—导出”集中在同一画布中，并同时覆盖2D与3D游戏创作。应用场景可包括快速游戏原型设计、互动内容实验、教学演示以及低门槛的创作尝试。其技术影响将取决于后续公开的细节，例如编辑器能力、导出格式、运行性能与协作功能。"
+      "pubDate": "Mon, 07 Dec 2026 18:00:00 +0000",
+      "titleZh": "Fitbit Edge adds smarter workout controls, automatic bedtime mode, and more.",
+      "descriptionZh": "Google 在官方博客中宣布为 Fitbit Edge 带来新一轮软件更新，重点包括更智能的运动锻炼控制、自动就寝模式以及自定义主题。此次更新的背景是 Google 持续整合并优化 Fitbit 产品体验，通过软件功能增强设备的日常健康与运动管理能力。三项更新分别面向运动过程操作、睡眠作息管理和界面个性化：更智能的锻炼控制意在简化或优化运动中的交互与控制；自动就寝模式可根据使用场景自动切换至睡眠相关状态，减少手动设置；自定义主题则提升设备界面的个性化程度。原文未披露具体技术实现、版本号、上线时间及支持范围，因此其技术原理细节尚不明确。从应用场景看，这些功能主要服务于健身训练、睡眠管理和日常佩戴体验，体现 Fitbit Edge 在 Google 生态下向更智能化、自动化和个性化方向演进。"
     },
     {
-      "title": "Introducing mid-conversation instructions in the Gemini API",
-      "link": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
-      "description": "Update system instructions and tools mid-conversation while preserving your prompt cache.",
-      "content": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/hero_light_1a_horizon_2784x1566.max-600x600.format-webp.webp\">Update system instructions and tools mid-conversation while preserving your prompt cache.",
-      "author": "Trey Nguyen",
+      "title": "Pomelli can now turn your photos and video clips into short promo videos.",
+      "link": "https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli-features-update/",
+      "description": "Pomelli from Google Labs now turns photos and phone clips into promo videos, highlight reels, and motion images. Get the details and try it.",
+      "content": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Static_Blog_Team_Post.max-600x600.format-webp.webp\">Pomelli from Google Labs now turns photos and phone clips into promo videos, highlight reels, and motion images. Get the details and try it.",
+      "author": "Google Blog",
       "source": "Google Blog",
       "sourceType": "gemini",
       "category": "gemini-blog",
-      "pubDate": "Thu, 03 Dec 2026 18:00:00 +0000",
-      "titleZh": "在 Gemini API 中引入对话中途指令",
-      "descriptionZh": "这篇博客介绍了 Google Gemini API 在提示缓存（prompt/context caching）方面的一项新能力：开发者可以在多轮对话进行中更新系统指令和工具定义，同时继续复用已有的提示缓存，而不必因为动态配置变化而重建整个缓存。\n\n背景上，随着长上下文模型和多轮 Agent 应用普及，系统指令、工具定义和对话历史通常共同构成很长的提示前缀。传统提示缓存把这段前缀视为一个整体，一旦系统指令或工具集发生变化，缓存就会失效，导致模型重新计算大量 token，带来更高成本和更长延迟。这限制了动态 Agent、个性化助手和长会话应用的灵活性。\n\n核心技术思路是将可缓存的对话上下文/长文档内容与可变的系统指令、工具 schema 解耦，并在缓存对象上提供更新能力。开发者修改系统指令或增删工具时，底层仍可复用已缓存的上下文中间计算结果，只对变更部分做必要处理。其创新点在于把“缓存失效”从配置变更中分离出来，使动态调整系统行为和工具集不再必然牺牲缓存命中率。\n\n这一能力适用于长会话客服、代码助手、企业知识库问答、多工具 Agent、动态权限与合规策略、提示词 A/B 测试以及个性化系统提示等场景。开发者可以在不重启会话的情况下调整模型角色、行为策略或可用工具，同时保持较低延迟和成本，对大规模、成本敏感的生产部署尤其有价值。实际使用时仍需关注缓存 TTL、存储费用、模型/API 支持范围，以及变更部分可能产生的额外计算开销。总体来看，这标志着提示缓存从静态前缀优化走向动态会话管理，使长上下文应用更接近可实时调整的生产级 Agent。"
+      "pubDate": "Mon, 07 Dec 2026 18:00:00 +0000",
+      "titleZh": "Pomelli 现在可以将你的照片和视频片段制作成简短的宣传视频。",
+      "descriptionZh": "Google Labs 推出实验性工具 Pomelli，可将用户提供的照片和手机拍摄的短视频片段自动转化为宣传视频、精彩集锦和动态图像，并提供试用入口。原文仅给出产品定位和基本能力，未披露具体模型、算法流程、生成时长、画质规格、可用地区或隐私处理方式，因此其技术原理和核心创新点尚不明确；从产品描述看，Pomelli 的亮点在于把图像理解、视频片段筛选、自动剪辑和动效生成整合为低门槛创作流程，让普通用户无需专业剪辑软件即可将静态照片和手机素材制作成适合社交传播的动态内容。\n\n应用场景可能包括个人社交内容制作、旅行与家庭影集、活动回顾、小商户促销素材和品牌轻量级营销视频等。其潜在影响是进一步降低AI视频创作门槛，推动“照片/手机片段一键成片”类工具普及；但实际生成质量、可控性、素材版权与隐私机制仍需更多产品信息验证。"
     },
     {
-      "title": "Introducing MedGemma 2: our most advanced open model for healthcare",
-      "link": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
-      "description": "Developers can use MedGemma 2, our most advanced open model for health AI, to build clinical tools for servers or offline devices.",
-      "content": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/V3_Hero_Image.max-600x600.format-webp.webp\">Developers can use MedGemma 2, our most advanced open model for health AI, to build clinical tools for servers or offline devices.",
-      "author": "Gaurav Mohta",
+      "title": "Relive your favorite 2026 moments with Google Photos Recap",
+      "link": "https://blog.google/products-and-platforms/products/photos/google-photos-recap-2026/",
+      "description": "Google Photos Recap is rolling out globally. Here’s what’s inside and how to find yours.",
+      "content": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/thumbnail_Launch_video_Cover.max-600x600.format-webp.webp\">Google Photos Recap is rolling out globally. Here’s what’s inside and how to find yours.",
+      "author": "Kwabena Boateng",
       "source": "Google Blog",
       "sourceType": "gemini",
       "category": "gemini-blog",
-      "pubDate": "Thu, 03 Dec 2026 17:00:00 +0000",
-      "titleZh": "Introducing MedGemma 2: our most advanced open model for healthcare",
-      "descriptionZh": "Google 发布了 MedGemma 2，并将其定位为目前最先进的健康 AI 开放模型。该模型面向开发者开放，目标是支持开发者构建临床工具，并可部署在服务器或离线设备上。原文提供的信息较为简短，未披露模型架构、训练数据、评测结果或具体合规机制等细节。\n\n从发布信息看，MedGemma 2 的核心创新在于以开放模型形式降低健康 AI 临床工具的开发门槛，同时提供更灵活的部署选择：既可用于服务器端应用，也可用于离线设备。这一特点可能使其适用于网络连接受限、数据隐私要求较高或需要本地化推理的医疗场景。技术影响方面，开放模型有望促进开发者生态和临床工具创新，但实际效果仍取决于模型性能、安全性、临床验证和监管适配等后续信息。应用场景包括医院或诊所的临床辅助工具、离线环境下的健康应用，以及需要本地部署的医疗软件。整体而言，这是一项面向健康 AI 开发者的模型发布，强调开放性和部署灵活性，但原文尚未展开足够技术细节以支撑更深入分析。"
-    },
-    {
-      "title": "3 Gemini holiday trends — and prompts to try",
-      "link": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/",
-      "description": "See what Gemini trends reveal about 2026 holiday gift shopping, travel plans, and kitchen swaps — plus prompts to try.",
-      "content": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Gemini_Holiday_Trends.max-600x600.format-webp.webp\">See what Gemini trends reveal about 2026 holiday gift shopping, travel plans, and kitchen swaps — plus prompts to try.",
-      "author": "News from Google Team",
-      "source": "Google Blog",
-      "sourceType": "gemini",
-      "category": "gemini-blog",
-      "pubDate": "Thu, 03 Dec 2026 14:00:00 +0000",
-      "titleZh": "3 个 Gemini 节日趋势——以及可尝试的提示词",
-      "descriptionZh": "谷歌近日发布了一篇博客，介绍其AI助手Gemini在节日消费趋势方面的洞察能力。该博客基于Gemini对用户搜索和交互数据的分析，揭示了2026年节日期间消费者在礼品购物、旅行规划和厨房用品替换三大场景中的行为趋势。用户可以通过Gemini探索热门礼品方向、制定旅行计划，并获取厨房升级建议。博客还提供了可直接尝试的提示词示例，帮助用户利用Gemini进行个性化的节日决策。这一功能展示了生成式AI在日常消费决策中的实用价值，将数据分析能力与用户交互体验相结合，为节日场景下的信息获取和选择优化提供了新的工具路径。"
+      "pubDate": "Mon, 07 Dec 2026 14:00:00 +0000",
+      "titleZh": "用 Google 相册 Recap 重温你最喜欢的 2026 年时刻",
+      "descriptionZh": "你提供的内容只有博客标题和导语，没有正文，因此无法生成覆盖背景、核心技术原理、创新点、技术影响和应用场景的完整中文摘要。根据目前可见信息，只能确认：Google Photos 的 Recap 功能正在全球范围内上线，官方内容将介绍 Recap 包含哪些信息，以及用户如何找到并查看自己的 Recap。如需完整中文摘要，请提供英文博客全文。"
     }
   ]
 }
