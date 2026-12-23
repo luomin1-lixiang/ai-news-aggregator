@@ -1,44 +1,18 @@
 {
-  "lastUpdated": "2026-12-22T22:38:01.476Z",
+  "lastUpdated": "2026-12-23T22:25:17.858Z",
   "items": [
     {
-      "title": "How we got Gemini back to the frontier",
-      "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
-      "description": "Melvin Johnson shares how his team rebuilt Gemini post-training, builds safe agents, and tests daily with 100,000 Google engineers.",
-      "content": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Thought_Leadership_Roundtable_O.max-600x600.format-webp.webp\">Melvin Johnson shares how his team rebuilt Gemini post-training, builds safe agents, and tests daily with 100,000 Google engineers.",
-      "author": "News from Google Team",
+      "title": "How we’re partnering with Japan’s creative community to build AI responsibly",
+      "link": "https://blog.google/company-news/inside-google/around-the-globe/google-asia/japan-creative-community-ai-responsible-2026/",
+      "description": "How we partnered with Japan’s creative community to explore generative AI, while building responsibly and respecting creators.",
+      "content": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Creativity_EOY_Blog_Hero_Social.max-600x600.format-webp.webp\">How we partnered with Japan’s creative community to explore generative AI, while building responsibly and respecting creators.",
+      "author": "Shinji Okuyama",
       "source": "Google Blog",
       "sourceType": "gemini",
       "category": "gemini-blog",
-      "pubDate": "Tue, 22 Dec 2026 19:20:00 +0000",
-      "titleZh": "How we got Gemini back to the frontier",
-      "descriptionZh": "这篇博客的导语介绍了 Google 工程师 Melvin Johnson 及其团队在 Gemini 模型工程化方面的三项关键工作：重建 Gemini 的后训练（post-training）体系、构建安全可靠的智能体（agents），以及依托约 10 万名 Google 工程师进行每日大规模测试。\n\n从上下文看，后训练是基础模型完成预训练后，进一步进行能力对齐、指令遵循、安全性和产品可用性优化的关键阶段。Melvin Johnson 团队“重建”后训练流程，意味着对数据、训练方法、评估体系和迭代机制进行系统性改造，以提升 Gemini 在实际应用中的表现与可控性。与此同时，团队还致力于构建安全智能体，说明其工作不仅关注模型本身，也关注智能体在真实任务环境中的行为安全性、可靠性和可监督性。最后，每天与约 10 万名 Google 工程师共同测试，体现了一种大规模内部 dogfooding 和真实反馈驱动的迭代方式：通过高频率、广覆盖的实际使用发现问题，并反哺模型与智能体的改进。\n\n这篇文章的核心价值在于展示前沿大模型团队如何将后训练、安全智能体和大规模内部测试结合起来，形成从模型能力到产品部署的工程闭环。其技术影响主要体现在：推动后训练从单点优化走向系统化工程；强调智能体安全不应只在部署后处理，而应嵌入训练、评估和测试流程；并通过大规模真实用户反馈提升模型迭代效率。相关方法可应用于大模型对齐、企业级 AI 助手、自动化智能体、模型安全评估和产品化部署等场景。由于提供的材料仅为博客导语，以上摘要基于该导语所包含的信息进行概括。"
-    },
-    {
-      "title": "GM is building its new in-car OnStar assistant with Google Cloud and Gemini",
-      "link": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/",
-      "description": "GM is building its new OnStar AI Assistant with Google Cloud and Gemini to power smarter, context-aware vehicle controls. Find out how.",
-      "content": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/resized2_OSAI_LYRIQ-HERO_2.max-600x600.format-webp.webp\">GM is building its new OnStar AI Assistant with Google Cloud and Gemini to power smarter, context-aware vehicle controls. Find out how.",
-      "author": "Google Blog",
-      "source": "Google Blog",
-      "sourceType": "gemini",
-      "category": "gemini-blog",
-      "pubDate": "Tue, 22 Dec 2026 16:00:00 +0000",
-      "titleZh": "通用汽车正借助谷歌云和 Gemini 打造其新款车载安吉星助手",
-      "descriptionZh": "通用汽车正在与谷歌云合作，基于Gemini构建新一代OnStar AI助手，目标是实现更智能、具备上下文感知能力的车辆控制。该助手将把Gemini的生成式AI能力与谷歌云基础设施结合，使车载系统能够理解自然语言指令和驾驶场景上下文，并将用户意图转化为更自然的车辆控制与服务交互。其核心创新在于“上下文感知”：助手不再只是执行孤立语音命令，而是结合车辆状态和所处场景提供更贴切的响应，从而提升车载交互的智能化和易用性。应用层面，这类能力可覆盖语音控制车内功能、导航与信息查询、车辆状态服务以及个性化车主体验等场景，也体现了汽车行业将大模型助手引入座舱的趋势。不过，现有信息仅披露了合作框架和产品方向，尚未说明具体车型、上线时间、技术架构及隐私安全方案，相关实现细节仍有待后续公布。"
-    },
-    {
-      "title": "Bringing real-time security oversight to AI agents",
-      "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
-      "description": "Google DeepMind built a security oversight agent that cuts prompt injections by nearly 3x on Gemini. Read the full post for details.",
-      "content": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/real_time_security_oversight_as.max-600x600.format-webp.webp\">Google DeepMind built a security oversight agent that cuts prompt injections by nearly 3x on Gemini. Read the full post for details.",
-      "author": "Google Blog",
-      "source": "Google Blog",
-      "sourceType": "gemini",
-      "category": "gemini-blog",
-      "pubDate": "Tue, 22 Dec 2026 14:30:00 +0000",
-      "titleZh": "Bringing real-time security oversight to AI agents",
-      "descriptionZh": "Google DeepMind 近日推出了一款安全监督代理（security oversight agent），旨在应对 AI 系统中日益突出的提示注入（prompt injection）攻击风险。提示注入是指攻击者通过精心构造的输入，诱导模型偏离预设行为，可能引发数据泄露或执行未授权操作，是当前大模型部署中的关键安全威胁之一。\n\n该方案的核心创新在于采用“监督代理与主代理分离”的架构：安全监督代理独立于主任务代理运行，持续监控主代理的输入与输出，识别并拦截可疑的注入尝试，从而在不显著影响主任务性能的前提下提升整体安全性。在 Gemini 模型上的测试显示，该监督代理可将提示注入攻击的成功率降低近 3 倍，验证了分层防御思路的有效性。\n\n这一技术对 AI 安全工程具有重要参考价值，尤其适用于需要处理不可信外部输入的场景，如开放域对话、浏览器代理、工具调用型智能体等。DeepMind 的实践表明，将安全监控作为独立组件嵌入代理系统，是一种可扩展且易于集成的防御手段，有望推动行业在代理架构设计中更早引入安全监督层。"
+      "pubDate": "Wed, 23 Dec 2026 02:00:00 +0000",
+      "titleZh": "How we’re partnering with Japan’s creative community to build AI responsibly",
+      "descriptionZh": "该博客主题为 Google 与日本创意社区合作探索生成式 AI，重点在于以负责任的方式构建技术，并尊重创作者的权益与创作生态。文章预计会介绍合作背景、创意社区参与生成式 AI 探索的方式，以及在此过程中如何平衡技术创新、版权保护、创作者署名与收益等问题。但由于当前仅提供了标题和头图，缺少正文内容，无法可靠还原具体合作项目、技术方案、案例与结论，因此不能生成完整的中文摘要。请提供英文博客全文，以便输出完整摘要。"
     }
   ]
 }
