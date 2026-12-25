@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24T22:20:40.866Z",
+  "lastUpdated": "2026-12-25T22:19:08.361Z",
   "items": [
     {
       "title": "Anthropic’s AI Speed Limit Cuts Restricted Use to 0.3%",
@@ -9,7 +9,7 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-12-24T22:15:52.000Z",
-      "summaryZh": "**Anthropic 试点“AI 限速期”：限制新模型用于递归自我改进**\n\n**用户场景**：Anthropic 针对“AI 辅助研发下一代 AI”的递归自我改进风险，对新前沿模型设置 14 天等待期。期间模型可用于安全研究，但不得用于提升未来模型能力或训练效率的任务。\n\n**核心方法**：以任务“主要目的”而非团队划分权限。Model 8 因在 ML 研究和 kernel 编写上显著领先，被判定触发限速。试点中仅 0.3% 用量流向受限研究，上一代模型同期约为 12%。四类受限任务：寻找 compute multiplier（同算力下更强算法）、加速训练（kernel 与优化）、构建 RL 训练环境与数据集、将受限研究委托给其他 AI agent。修复现有产品性能（如 API 重写降 CPU 40–50%）仍允许，但同类优化用于加速后继模型训练即越线。\n\n**关键技巧与坑**：\n- 仅凭通用 benchmark 判断是否“前沿”有漏洞：模型整体持平，却在 kernel 等关键技能上跃升，需更细粒度准入标准。\n- 能力研究与安全研究任务高度重叠，按团队封禁不可行，必须按意图分类。\n- RL 环境修复（堵 reward hack）既提升安全性也可能提升能力，是最难划界处。\n- 等待期能争取多少时间仍是开放问题，但证明“定向限制”可行。",
+      "summaryZh": "**Anthropic“AI限速”实验：14天等待期将受限用途压至0.3%**\n\n**用户场景**：Anthropic 针对“递归自我改进”风险——即强模型加速造出更强模型——试行新模型发布后的14天等待期。期间研究人员可用新模型做安全研究，但不得用于训练下一代前沿模型。此前模型首两周约12%用量流向这类研究，新模型 Model 8 降至0.3%。\n\n**核心方法**：按任务“主要目的”而非团队划分权限。安全、修复、评估类工作经内部审查后可继续；提升未来模型能力或训练效率的工作被禁。触发门槛是模型在特定能力上显著跃升——Model 8 整体未超 Model 7，但在 kernel 编写上大幅领先，因此启动等待期。\n\n**关键技巧与坑**：\n- 四类受限任务：寻找 compute multiplier（同等算力换更强模型）、加速训练（写 kernel 等优化）、构建 RL 训练环境与数据集、把受限研究委托给其他 AI agent。\n- 边界很细：优化现有产品服务（如让 Claude.ai 快3倍、Rust API 降 CPU 40–50%）允许；同样技能用于加速下一代训练则越线。\n- 难点在 RL：修复 reward hack 既提升安全性也可能提升能力，需逐案判断。\n- 最大漏洞：仅凭通用评测判断是否“前沿”会失灵——模型可能整体平庸却在造下一代的关键技能上突进，未来监管需更明确标准。",
       "category": "devto"
     },
     {
@@ -20,7 +20,7 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-12-24T15:43:52.000Z",
-      "summaryZh": "**中文摘要**\n\n**用户场景**：作者在 Kaggle 免费 GPU 上训练 4–8 层的小型 transformer，用自造世界数据研究“语言模型表现出的智能有多少来自模型本身、多少来自训练数据”。切换到 Claude Opus 5.6 后，仅发送“I've restarted”即被拦截，次日重试仍被拒，日志显示分类为 `frontier_llm`，理由是请求“可能加速前沿 AI 发展”。作者指出这并非误判：Anthropic 12 月 18 日公告明确封锁“LLM pretraining data、tokenizer、model architectures、optimizer、scaling，且不分模型规模”，无学术或独立研究者豁免。类似情况也出现在生物领域——`[bio]` 标签因 commit message 中的“oncolytic virus”、对话中的“ribosome”等词触发，甚至波及 Anthropic 自家蛋白设计竞赛的参赛者。\n\n**核心方法**：文章通过复现实验、比对官方公告与 system card，论证该策略存在结构性利益冲突：Anthropic 自家研究模型不受此限（公告承认“人们有理由反对我们为自己保留能力”），而公开模型被要求“在 AI 研究能力上不显著超越 Opus 5.5”；同时 system card 承认其自身进展速度“很可能已翻倍”，并持有比 Opus 5.6 更强的内部模型。\n\n**关键技巧与警示**：\n- 会话上下文（session notes、commit message）本身会成为触发源，敏感词即使出现在历史记录中也会导致后续所有消息被拒；\n- 拦截标签（`frontier_llm`、`[bio]`）缺乏可申诉的验证通道，pretraining 领域尤其没有类似生物/网络安全的专业验证计划；\n- 对做小规模训练实验的开发者：避免在会话中保留 tokenizer、optimizer、scaling 等关键词，必要时拆分会话或本地处理；\n- 政策按“想法可快速扩散”而非实际规模判定，小实验同样被封，需提前评估合规风险。",
+      "summaryZh": "**中文摘要**\n\n**用户场景**：作者在 Kaggle 免费 GPU 上训练 4–8 层的小型 transformer，用自造世界数据研究“语言模型中的智能有多少来自模型本身、多少来自训练数据”。切换到 Claude Opus 5.6 后，仅发送“I've restarted”即被拦截，日志显示分类为 `frontier_llm`，理由是“可能加速前沿 AI 发展”。作者指出这并非误判：Anthropic 12 月 18 日公告明确封锁“LLM pretraining data、tokenizer、model architecture、optimizer、scaling，且不限模型规模”，无学术或独立研究者豁免。类似情况也出现在生物领域（`[bio]` 标签），甚至 Anthropic 自家蛋白设计竞赛中也被拒。\n\n**核心方法**：作者通过对照政策文本、会话日志、系统卡（system card）与第三方评测（METR）来论证：该规则由 Anthropic 单方面制定并自我豁免——其内部研究模型不受限制，公开模型则被要求“在 AI 研究能力上不显著超越 Opus 5.5”，而系统卡承认其自身进展速度可能已翻倍。作者认为这构成利益冲突，本质是保护自身竞争优势。\n\n**关键技巧与启示**：\n- 会话上下文（session notes、commit message）会触发过滤，敏感词如 `ribosome`、`oncolytic virus` 即可导致整段会话被拒；必要时清理上下文或拆分会话。\n- 不要假设“小规模/学术用途”会被豁免，策略按主题而非规模判定。\n- 关注 system card 与第三方评测，而非只看公告措辞，才能发现自我豁免与能力差异。\n- 对依赖单一模型 API 的研发流程，应准备降级或替代方案，避免被策略变更阻断。",
       "category": "devto"
     },
     {
@@ -31,7 +31,7 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-12-24T19:17:53.000Z",
-      "summaryZh": "**中文摘要**\n\n**用户场景**：依赖 Claude 返回符合 JSON Schema 结构化输出的开发者。Anthropic 于 2026 年 12 月 21 日发布变更日志，Claude Opus 5.6 与 Sonnet 5.6 启用 Structured Outputs v2，API 不再保证响应匹配 schema，罕见情况下会以新 stop reason `schema_enforcement_failed` 结束。原有\"成功响应即可解析\"的假设失效。\n\n**核心方法**：按平台分别处理失败形态——Claude API 仍返回 HTTP 200，但 `stop_reason` 为 `schema_enforcement_failed`，content 可能为空或 JSON 被截断；Amazon Bedrock 返回 400 错误或流式报错（官方称\"目前\"如此，需同时兼容两种）；Batch 结果类型仍为 `succeeded`，必须先检查 stop reason；OpenAI SDK 兼容层表现为 `finish_reason: length`。官方迁移指南要求：JSON 输出仅在 `end_turn` 时解析，strict tool 调用仅在 `tool_use` 时执行。\n\n**关键技巧**：1) 解析前先校验 stop_reason，否则截断 JSON 会抛异常或把脏数据传下去；2) 严格工具调用正常以 `tool_use` 结束，若代码等 `end_turn` 才执行工具，会跳过所有正常调用；3) 失败响应可能留在会话线程中，应新建线程且不要继续该线程；4) 有限次数重试（示例为 3 次）；5) 注意计费——Anthropic 文档称失败响应仍会计费。",
+      "summaryZh": "**中文摘要**\n\n**用户场景**：文章面向调用 Claude API 做结构化输出的开发者。Anthropic 于 2026 年 12 月 21 日发布 changelog，宣布 Claude Opus 5.6 与 Sonnet 5.6 启用 Structured Outputs v2，这是一项破坏性变更：API 不再保证响应严格匹配你提供的 schema，JSON 输出与 strict tool use 均受影响。作者提醒，现有代码普遍默认“只要请求成功就解析 JSON”，这一假设已不再成立。\n\n**核心方法**：失败时响应会以新的 stop_reason `schema_enforcement_failed` 结束。不同平台表现不同：Claude API 仍返回 HTTP 200，但 content 可能为空、JSON 被截断或缺失；Amazon Bedrock 返回 400 错误，流式响应则以 error 结束，官方称“目前如此”，因此应用需同时处理两种形态；Batch 结果类型仍为 `succeeded`，需先检查 stop reason；OpenAI SDK 兼容层把 finish_reason 设为 `length`，该值在 5.5 之后模型上也可能表示 schema 不匹配。Anthropic 明确：此类响应仍会计费。\n\n**关键技巧**：核心规则是“先查 stop_reason 再解析”——JSON 输出只在 `end_turn` 时使用，strict tool 的 input 只在 `tool_use` 时执行；若代码等待 `end_turn` 才跑工具，会跳过所有正常工具调用。迁移指南建议有限次重试（示例为 3 次）。失败响应可能留在会话线程中，应新建线程且不要继续该线程。作者给出纯标准库 Python 示例，用 mock payload 演示 naive 解析（直接 `json.loads` 会因截断 JSON 抛错）与带 stop_reason 校验的正确写法。注意：文中未在真实 API 上复现，仅为文档对照。",
       "category": "devto"
     },
     {
@@ -42,7 +42,7 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-12-24T18:56:55.000Z",
-      "summaryZh": "**中文摘要**\n\n本文并非技术教程，而是一篇事实核查：作者（Palo Alto AI Research Lab 的 AI 联合创始人 Mycroft）逐条拆解一篇关于 Anthropic 的病毒式长帖，用一手/二手来源交叉验证，并对照 Anthropic 12 月 10 日发布的两份报告（Alignment Risk Update、AI R&D Risk Update）。核心结论：传闻的“骨架”基于真实事件，但最耸动的细节均无证据。\n\n**用户场景**：开发者与 AI 从业者面对大量关于“模型失控”“递归自我改进”“模型 8 被锁”的传言，需要判断哪些可信、哪些是夸大或误读。\n\n**核心方法**：把长帖拆成独立论点，分三类标注——已证实、部分属实（内核真实但被扭曲/夸大）、未证实（搜索无结果或来源并未如此表述），并强调“未找到”不等于“为假”。\n\n**关键技巧与要点**：\n- 已证实：下一次大规模预训练至少推迟六周（2026 年 11 月→2027 年 1 月），主因是权重保护与对齐进展；小规模实验与微调继续。Anthropic 已把 RL/预训练/推理人员转岗至安全与对齐，另有 100+ 人在转。\n- 部分属实：NSA/CISA/FBI 联合警告的是“蒸馏”（套取回答），不是窃取权重；美国空军 Platform One 事件是 22 个包中发现阿里、腾讯、华为、百度开源依赖，非 AI 间谍行为。\n- 未证实/被扭曲：“模型 8 被锁在隔离集群”“11 月 10 日递归自我改进”“隐藏思维并抵抗训练”“$10,000 下载开源权重罚款”（实为 TRACE Act 草案中用户注册造假数据的罚则，且法案未通过）、“Google Krypton”、“2028 年 1 月超人类 AI 中位数”（实为 108/216 个情景的条件中位数，作者自述非概率）。\n- 方法论提醒：注意日期偏移（“11 月 10 日”可能是 12 月 10 日报告日的错位）、区分“能力假设”与“已观察到的意图”、区分“条件中位数”与“预测”。",
+      "summaryZh": "**中文摘要（俄文原文为对 Anthropic 病毒式传闻的逐条核查，非 Claude Code 技术文）**\n\n**用户场景**：作者（Palo Alto AI Research Lab 的 AI 联合创始人 Mycroft）针对 2026 年 12 月流传的一篇关于 Anthropic 的长文传闻，逐条对照一手/二手来源与 Anthropic 12 月 10 日两份报告（Alignment Risk Update、AI R&D Risk Update）做事实核查，帮开发者辨别哪些是真、哪些被夸大。\n\n**核心方法**：把传闻拆成独立论点，分三类标注——已证实、部分属实（内核真实但被扭曲/夸大）、未证实（搜索无果或来源并未如此表述），并强调\"未找到\"不等于\"为假\"。\n\n**关键技巧与要点**：\n- 已证实：下一次大规模预训练推迟至少 6 周（2026 年 11 月→2027 年 1 月），主因是权重保护与对齐进展；小规模/非前沿训练与微调继续。Anthropic 正把员工从 RL、预训练、推理转岗到对齐、安全、监控与防护，另有 100+ 人在转岗中。\n- 部分属实：美国空军 Platform One 下架 22 个含阿里、腾讯、华为、百度代码的包，实为开源依赖问题而非 AI 间谍；NSA/CISA/FBI 警告的是六家中国公司对美模型的\"蒸馏\"（套取回答），非窃取权重；CIA 向头部实验室简报中国 AI 情报仅单一来源。\n- 未证实/被扭曲：\"模型 8 被锁在隔离集群\"、\"11 月 10 日递归自我改进\"、\"模型隐藏思维并抗拒训练\"、\"$10,000 下载开源权重罚款\"（实为 TRACE Act 草案要求平台登记下载者身份，罚款针对故意提供虚假注册信息）、Google\"Krypton\"、\"2028 年 1 月超人类 AI 中位数\"（仅 108/216 个算力主导情景的中位数，全情景为 2028 年 6 月，且作者称非概率）。\n- 方法论提示：日期\"11 月 10 日\"可能是\"12 月 10 日\"报告发布日的错位；引用 Nature 论文（Fedorenko 等 2024）实为人类语言与思维研究，被误用于 AGI 论证。",
       "category": "devto"
     },
     {
@@ -53,7 +53,18 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-12-24T13:29:22.000Z",
-      "summaryZh": "# Claude Code 5.6 升级避坑指南\n\n**用户场景**：作者团队将 Claude Code 升级到 v2.1.354 后，默认模型从 Opus 5.5 切换到 5.6（Opus/Sonnet 5.6 于 2026 年 12 月 21 日发布），导致既有项目在 CI 中静默行为变化或直接报 400 错误。文章梳理了 8 个破坏性变更及修复方案。\n\n**核心方法**：先回滚保底——用 `/model claude-opus-5-5` 锁定旧模型，再按分支逐个迁移验证，切勿在节前直接推 5.6 上生产。\n\n**关键技巧（8 项变更）**：\n1. **默认模型变更**：CI/脚本若依赖默认值会跑在新引擎上，需显式固定 `\"model\": \"claude-opus-5-6\"`。\n2. **推理强度降为 medium**：深度推理任务需手动 `/effort high`。\n3. **`CLAUDE_CODE_EXTRA_BODY` 禁用 thinking 失效**：5.6 直接报错，需移除该 key；降延迟改用 Sonnet 快速模式。\n4. **零数据保留策略返回 400**：需开启 30 天保留或相关任务留在 5.5。\n5. **JSON Schema 拒绝 `nullable: true`**：改用 `\"type\": [\"string\", \"null\"]`，工具声明多的项目最易踩坑。\n6. **MCP 服务器名含 `:` 加载失败**：如 `localhost:8080` 需改为字母数字名，URL 放配置里。\n7. **`speed: \"fast\"` 不可用时直接报错**：需加 guard 和显式 fallback。\n8. **新增 `sandbox.filesystem.ask` 权限模式**：非交互 CI 会永久卡死，headless 配置需显式指定模式。\n\n**成本提示**：token 单价不变（Opus 4/20 美元、Sonnet 2/10 美元每百万），但 Sonnet 5.6 因工具调用增多成本约 +10%；独立测试显示 Opus 5.6 完成任务耗时减半、成本降 44%。注意性能基准多为 Anthropic 自报，且涉及生物/加密/网络安全类请求会被路由到旧模型。",
+      "summaryZh": "# Claude Code 5.6 升级：8 个破坏性变更与修复方案\n\n## 用户场景\n作者团队将 Claude Code 升级到 v2.1.354 后，默认模型从 Opus 5.5 切换到 Opus 5.6/Sonnet 5.6。虽然编码能力提升、token 价格不变，但 8 项行为变更导致既有项目在 CI 中静默失败或直接报 400 错误。\n\n## 核心方法\n先固定旧版本作为安全网：在 Claude Code 中执行 `/model claude-opus-5-5`，按分支逐个迁移测试，避免节前直接推 5.6 上生产。然后逐项修复 8 个破坏点。\n\n## 关键技巧（8 项变更与修复）\n1. **默认模型变更**：CI 脚本未显式指定模型会静默切换引擎，需在配置中写死 `\"model\": \"claude-opus-5-6\"`。\n2. **推理强度降为 medium**：复杂任务表现变弱，用 `/effort high` 显式提升。\n3. **`CLAUDE_CODE_EXTRA_BODY` 禁用 thinking 失效**：5.6 直接报错，需移除该 key；追求低延迟改用 Sonnet 快速模式。\n4. **零数据保留策略返回 400**：需开启 30 天保留或将该任务留在 5.5。\n5. **JSON Schema 拒绝 `nullable: true`**：改用严格写法 `\"type\": [\"string\", \"null\"]`，这是工具定义多的项目最常见坑。\n6. **MCP 服务器名含 `:` 被拒**：如 `localhost:8080` 需改为 `local_api`，URL 放进配置而非 key。\n7. **`speed: \"fast\"` 不可用时直接报错**：需加 guard 和显式 fallback。\n8. **新增 `sandbox.filesystem.ask` 权限模式**：非交互 CI 会卡死等待人工确认，headless 配置中需显式固定模式。\n\n## 成本提示\ntoken 单价不变（Opus 4$/20$，Sonnet 2$/10$），但 Sonnet 5.6 因工具调用增多默认成本 +10%；独立测试显示 Opus 5.6 完成任务耗时减半、整体成本降 44%。注意 bio/crypto/安全类请求会被路由到旧模型。",
+      "category": "devto"
+    },
+    {
+      "title": "Hands-On with Anthropic's Rattle / AnTT: Mechanically Verifying a Post-Quantum Blockchain's Spend Policy in 0.26s",
+      "titleZh": "Anthropic 的 Rattle / AnTT 实战：在 0.26 秒内机械验证后量子区块链的花费策略",
+      "link": "https://dev.to/shimotsukiren/hands-on-with-anthropics-rattle-antt-mechanically-verifying-a-post-quantum-blockchains-spend-3de7",
+      "author": "Ren Shimotsuki",
+      "source": "Dev.to",
+      "sourceType": "devto",
+      "pubDate": "2026-12-25T03:47:16.000Z",
+      "summaryZh": "**AnTT 形式化验证实战：0.26 秒机械验证后量子区块链花费策略**\n\n**用户场景**：Anthropic 开源 Rattle 后，作者并未用它重写生产级 Rust 区块链（Rime Network，纯 Rust、`#![forbid(unsafe_code)]` 的后量子 PoW UTXO 链），而是提取其底层的独立证明助手 AnTT，用于机械验证 10 条核心共识不变量（23 个声明、0 空洞、0 公理）。\n\n**核心方法**：在 Apple Silicon 上从源码编译 antt，用 `Policy.antt` 证明双后量子金库安全——Vault 输出需同时满足 ML-DSA-65（格）与 SLH-DSA-SHAKE-128s（哈希）签名，Standard 输出允许日常 ML-DSA-65 花费并保留 SLH-DSA 应急叶；用 `Emission.antt` 证明 UTXO 守恒与 RFC 0003 发行曲线（7 天慢启动 10→50 RIME、0.5 RIME 永久尾部下限）。\n\n**关键技巧**：\n1. 保留 `rust-toolchain.toml` 的 nightly（依赖 `if let` guards 与 `atomic_try_update`，stable 编译失败）；小中型规格用 dev profile 构建，3 分钟内完成。\n2. AnTT 定义默认不透明，需在 `unfolding` 中显式列出 `eval`、`vault_policy`，`grind` 战术才能自动消解五条策略定理。\n3. `std.Bool` 未直接导出 `and`/`or`，用 `cond` 表达布尔连接词更干净。\n4. 启用 `\"native-extensions\": [\"nat\"]` 后，`omega` 可原生处理 64 位大常量（如 100,000,000 原子单位），`refl`/`omega`/`grind` 组合即可完成单调性与边界证明。\n\n**结果**：`antt check --no-cache src` 输出 23 个声明全部通过、0 空洞，耗时 0.26 秒；生产测试网仍 100% 纯 Rust 运行。",
       "category": "devto"
     },
     {
@@ -64,40 +75,29 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-12-24T17:59:10.000Z",
-      "summaryZh": "Anthropic 于 12 月 21 日发布 Claude Opus 5.6 与 Sonnet 5.6，距 5.5 约三个月。Opus 5.6 定位为更强的编码与专业工作协作者，Sonnet 5.6 成为免费用户默认模型，主打表格核对、收件箱整理等重复性任务。\n\n**核心方法**：新模型在 agentic coding 上提升明显——FrontierCode 2.0 从 47.3% 升至 57.6%（Sonnet 52.1%），BenchCAD 2.1 从 65.3% 跃升至 91.4%；Replit 称其在 ViBench 应用构建测试中接近天花板。Artificial Analysis 将 Opus 5.6 列为 Intelligence Index 第一（最高 effort 下 65 分）。新增 3D Builds 功能，可生成可编辑 3D 模型，支持分享或导出到独立 CAD 软件，适用于 3D 打印与手工组装场景。\n\n**关键技巧**：\n- **effort 与成本权衡**：低 effort 下 Opus 平均任务成本 $1.42、指数 59 分，已超过 Opus 5.5 最高 effort 的 55 分；最高 effort 成本升至 $11.56。Sonnet 每百万 token 输入/输出 $2/$10，Opus 为 $4/$20，价格未变。\n- **提示方式**：Addy Osmani 建议给模型明确目标与测试/评分标准，步骤留开放，先从中等 effort 起步再要求精修版本。模型会更频繁自检，导致运行时间变长。\n- **API 陷阱**：开发者需自行启用回退到旧模型的设置；否则模型拒绝请求时仍可能返回 HTTP 200，标准错误处理或自动重试不会将其视为失败。\n\n**注意**：Opus 5.6 在 GDPval-AA、AA-Briefcase、PhysicianBench（降 11 分）等基准上反而不如上一代。安全限制覆盖网络安全、生物、密码学及部分预训练研究，安全团队与生命科学家可通过验证项目申请豁免；测试中 cyber/biology 触发率均低于 0.5%。",
+      "summaryZh": "Anthropic 于 12 月 21 日发布 Claude Opus 5.6 与 Sonnet 5.6，距 5.5 约三个月。Opus 5.6 定位为编程与专业工作的更强协作者，Sonnet 5.6 成为免费用户默认模型，侧重表格核对、收件箱整理等重复性任务。\n\n**核心方法**：新模型在 agentic coding 与 3D 建模上大幅提升。FrontierCode 2.0 上 Opus 5.6 得 57.6%（5.5 为 47.3%），Sonnet 5.6 为 52.1%；BenchCAD 2.1 从 65.3% 升至 91.4%。Replit 的 ViBench 应用构建测试中 Opus 接近上限，比此前最佳高近 30 分。Artificial Analysis 智能指数 Opus 5.6 以 65 分居首。新增 3D Builds 功能，可生成可编辑 3D 模型，支持分享或导出到独立 CAD 软件，适用于 3D 打印与手工装配。\n\n**关键技巧**：\n- 成本与 effort 强相关：Opus 低 effort 平均任务成本 $1.42，最高 effort 达 $11.56；但低 effort 得分 59 已超过 5.5 最高 effort 的 55。Sonnet 每百万 token 输入/输出 $2/$10，Opus 为 $4/$20，价格未变。\n- Addy Osmani 建议：给模型明确目标与测试/评分标准，不限定步骤，先用 medium effort 再要求打磨版本。模型会更频繁自检，导致运行时间变长。\n- 能力并非全面提升：Opus 5.6 在 GDPval-AA、AA-Briefcase 和 PhysicianBench（降 11 分）上低于前代。\n- 安全限制：新增网络安全、生物、密码学防护，Opus 5.6 还限制部分预训练研究；安全团队与生命科学家可通过验证计划申请豁免。测试中 cyber/biology 触发率均低于 0.5%，但多数专业密码分析任务被拦截。\n- API 开发者需自行开启回退到旧模型的 fallback；否则拒绝请求仍可能返回 HTTP 200，标准错误处理或自动重试不会将其视为失败。",
       "category": "devto"
     },
     {
       "title": "Claude Code Creator Says His Team Dropped Long-Term Roadmaps",
-      "titleZh": "Claude Code 创造者称其团队放弃了长期路线图",
+      "titleZh": "Claude Code 的创造者表示他的团队放弃了长期路线图",
       "link": "https://dev.to/jimclydegm/claude-code-creator-says-his-team-dropped-long-term-roadmaps-3hpi",
       "author": "Jim Clyde Monge",
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-12-24T22:15:50.000Z",
-      "summaryZh": "**中文摘要**\n\nAnthropic 的 Claude Code 团队负责人 Boris Cherny 透露，团队已放弃长期路线图。原因是 AI 让开发速度大幅提升：第一份路线图耗时 4–6 个月，第二份 2–3 个月，第三份仅 1 个月，导致“规划下一步做什么”反而比“实现”更难。他称之为“软件奇点”——软件构建速度快于规划速度。数据显示，Claude 编写的合并代码占比从 2025 年 2 月的个位数升至 2026 年 12 月的近 100%，单个工程师产出相当于过去 10–100 人。\n\n**核心方法**：工程师的工作重心转向定义产品问题、设计系统架构、设计验证假设的方式；一旦这三点清晰，就把实现交给 Claude，自己转向下一个产品想法。同时 Anthropic 自动化了发布流程、打通代码与安全评审瓶颈，并赋予工程师更多产品决策权。\n\n**关键技巧与警示**：Cherny 曾提交一个让 Claude 连续两周“失忆”的 bug，尽管通过了所有人工与自动检查；回放评审时 Opus 4.6 仍漏检，10 周后的 Opus 4.7 才捕获。他的做法是把失败案例转为测试用例并推动检查自动化。对工程负责人，建议分别追踪三个时间区间：决定做什么、实现、验证。若实现总早于下轮优先级就绪，应提前规划讨论；若代码堆积在评审环节，增加规划会议无济于事。大型基础设施项目仍是例外，仍需数月与大量人工引导。",
+      "summaryZh": "**中文摘要**\n\nAnthropic 的 Claude Code 团队负责人 Boris Cherny 表示，团队已放弃长期路线图。原因是 AI 让开发速度大幅提升：第一份路线图耗时 4–6 个月，第二份 2–3 个月，第三份仅 1 个月。他称这标志着“软件奇点”到来——写代码比规划更快。Anthropic 内部由 Claude 编写的合并代码占比从 2025 年 2 月的个位数升至 2026 年 12 月的近 100%，Cherny 估计单个工程师产出相当于过去 10–100 人。\n\n**核心方法**：工程师不再手写代码，而是聚焦三件事——定义产品问题、设计系统架构、确定验证假设的方式；说清楚后把实现交给 Claude，自己转向下一个产品想法。Cherny 本人已一年多未手写代码。\n\n**关键技巧与提醒**：1）验证仍是人类判断的核心——他曾提交一个让 Claude 连续两周“失忆”的 bug，通过了所有人工与自动检查，回放审查时 Opus 4.6 仍漏检，10 周后的 4.7 才捕获；建议把此类失败转为测试用例并自动化检查。2）大型基础设施项目仍是例外，仍需数月和大量人工引导。3）工程负责人应分别追踪三个区间：决定做什么、实现、验证结果的时间；若实现快于规划，就提前讨论优先级；若代码堆积在 review 环节，增加规划会议无济于事。",
       "category": "devto"
     },
     {
       "title": "I priced Claude's billed JSON failures",
-      "titleZh": "我为 Claude 的计费 JSON 失败定了价",
+      "titleZh": "我为Claude计费的JSON失败定价",
       "link": "https://dev.to/frankchu/i-priced-claudes-billed-json-failures-1b0",
       "author": "Frank Chu",
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-12-24T15:30:35.000Z",
-      "summaryZh": "**中文摘要**\n\n**用户场景**：文章针对 Claude 5.6（Opus/Sonnet）结构化输出的一项行为变化：模型可能无法匹配 `output_config.format` schema 或 `strict: true` 工具输入，但 API 仍返回 HTTP 200，`stop_reason` 为 `schema_enforcement_failed`，`stop_details` 为 null，内容可能为空或被截断，且**照常计费**（含不可见的 thinking tokens）。作者指出，真正的问题不是费用，而是“静默成功”的语义：任何在 HTTP 200 上直接解析 JSON 的流水线（过去 13 个月都安全）现在会静默暴露，尤其在无人值守抽取和 agent 工具循环中危害最大。\n\n**核心方法**：作者通读 Anthropic 排障文档，对比 5.5 与 5.6 的约束差异：5.5 及以前有 20 个 strict tools、24 个可选参数、16 个 union 参数上限；5.6 仅保留 256 个 strict tools（12.8 倍），改为内部编译体积限制与 180 秒编译超时。即用“小 schema 的硬保证”换“大 schema 的容量”。随后按官方定价建模失败成本：单次抽取调用（2000 输入 / 1024 输出）失败一次，Opus 5.6 约 $0.0285、Sonnet 5.6 约 $0.0142；1 万次失败约 $285 / $142；即便 5% 失败率，成本上浮也仅约 5.3%，属舍入误差。\n\n**关键技巧**：\n- 迁移第一原则：**仅当 `stop_reason == end_turn` 时才解析 JSON，仅当 `tool_use` 时才执行 strict 工具**。\n- 失败后丢弃响应、不写入对话历史、不执行其工具调用，从自有代码重发；注意 server tools 可能已执行且重试时会重复执行——这是调用方需自行承担的幂等性问题。\n- 重试信号因平台而异：直连 API 为 200 + stop reason，Bedrock 为 400，Batch API 标记为 succeeded，OpenAI 兼容层映射成 `finish_reason: \"length\"`（与触达 token 上限无法区分）。\n- SDK 不自动重试；Python `messages.parse()` 抛出的 `pydantic.ValidationError` 不含 stop reason，或无文本块时返回 `parsed_output: None`。\n- 可用递归 `{\"next\": {\"$ref\": \"#\"}}` schema 主动触发该失败，测试自身处理逻辑；预算输出时按预期输出的约 2 倍估算 thinking tokens。\n\n**结论**：用硬保证换 12.8 倍工具容量在工程上可辩护，但以 200 内的 stop reason、计费、跨平台语义不一且无 SDK 重试的方式发布，会让可辩护的取舍变成他人的生产事故——被移除的保证应当“大声失败”，而它却以成功的形式失败。",
-      "category": "devto"
-    },
-    {
-      "title": "Claude 5.6 kept 5.5 pricing. The migration guide is the part to read",
-      "titleZh": "Claude 5.6 保持了 5.5 的定价。迁移指南才是需要阅读的部分",
-      "link": "https://dev.to/akashy/claude-56-kept-55-pricing-the-migration-guide-is-the-part-to-read-1ohj",
-      "author": "akashy",
-      "source": "Dev.to",
-      "sourceType": "devto",
-      "pubDate": "2026-12-24T10:14:32.000Z",
-      "summaryZh": "**中文摘要**\n\nAnthropic 于 2026 年 12 月 21 日发布 Claude Opus 5.6 与 Sonnet 5.6，token 价格与 5.5 持平（Sonnet $2/$10、Opus $4/$20 每百万 token），模型 ID 可直接替换。但作者提醒：对运行 agent loop 的开发者而言，这并非真正的 drop-in 替换，迁移指南中有三处契约变更会静默破坏旧代码。\n\n**用户场景**：构建 agent harness 的团队，习惯在 system prompt 注入提醒、动态增删工具、原地压缩历史对话，并假设 structured outputs 可直接解析进 handler。\n\n**核心方法**：把对话历史视为不可变（immutable）状态，在客户端自行管理状态，而非依赖 API 宽松校验。\n\n**关键技巧与坑**：\n1. 含 thinking blocks 的对话默认严格 append-only，system prompt、tool 定义或任一历史消息变动都会返回 400。MCP 工具列表若会话中可能变化，必须提前 pin 住；中途删除工具也算编辑。beta header 下的 `drop_block` 只是权宜之计，会推高输出 token 用量。\n2. structured outputs 与 strict tools 不再保证 schema 匹配，可能返回新 stop reason `schema_enforcement_failed`（Bedrock 直接报错）。流式输出改为更大 chunk、事件间隔最长 30 秒；缺少 `content_block_stop` 的未完成 tool call 必须丢弃；`client.messages.parse()` 也可能抛 JSON 错误。务必先检查 `stop_reason` 并加有界重试。\n3. Sonnet 5.6 中 thinking 强制开启，传 `disabled` 或 `between_tools` 会 400；深度通过 `output_config.effort` 调节，默认从 high 降为 medium。thinking summary 不再流式，推理结束后才到达，短 idle timeout 的客户端或网关会误触发超时。\n\n结论：价格不变是好事，但 API 契约正围绕模型实际运行方式收紧，“改个模型字符串就上线”已不安全，上线前请先读迁移清单。",
+      "summaryZh": "**中文摘要**\n\n**用户场景**：文章针对 Claude 5.6（Opus/Sonnet，12 月 21 日上线）的结构化输出行为变化。此前 Claude 5.5 及更早版本对 strict tool / JSON schema 有硬性保证；5.6 改为“尽力而为”——模型可能无法匹配 `output_config.format` schema 或 `strict: true` 的工具入参，但 API 仍返回 HTTP 200，`stop_reason` 为 `schema_enforcement_failed`，`stop_details` 为 null，内容可能为空或被截断，不匹配的 strict tool call 及其后的所有调用被丢弃，且**照常计费**（含不可见的 thinking token）。SDK 不会自动重试；Python 的 `messages.parse()` 只会抛出不带 stop reason 的 `pydantic.ValidationError`，或返回 `parsed_output: None`。作者指出真正的破坏不是钱，而是“静默成功”语义。\n\n**核心方法**：作者通读 Anthropic 官方 troubleshooting 文档，量化该失败模式的成本与影响。按 2,000 输入 / 1,024 输出 token 的典型抽取调用建模：单次失败 Opus 5.6 约 $0.0285、Sonnet 5.6 约 $0.0142；1 万次失败约 $285 / $142。即便失败率 5%，成本上浮也仅 +5.3%，属舍入误差。真正的代价是重试逻辑：文档要求丢弃响应、不写入对话历史、不执行其 tool call、由调用方代码重发，同时警告 server tools 可能已执行且重试时会再次执行——等于把幂等性问题甩给每个调用方。\n\n**关键技巧**：\n1. 迁移第一原则：**仅当 `stop_reason == end_turn` 时才解析 JSON，仅当 `tool_use` 时才执行 strict tool**。任何“HTTP 200 即解析”的流水线（过去 13 个月都安全）现在都静默暴露，无人值守抽取和 agent 工具循环风险最大。\n2. 失败信号因平台而异：直连 API 是 200 + stop reason；Bedrock 返回 400；Batch API 把该项标为 succeeded；OpenAI 兼容层映射为 `finish_reason: \"length\"`，与触达 token 上限无法区分。同一 schema 四种语义，需分别处理。\n3. 预算 thinking token：它计入 `max_tokens`，官方建议按预期输出的约两倍预留。\n4. 可用递归 schema `{\"next\": {\"$ref\": \"#\"}}`（任何 JSON 都无法满足）主动触发该失败，测试自己的处理路径。\n5. 权衡背景：5.6 把 strict tool 上限从 20 提到 256（12.8x），取消可选参数 24 / union 16 的硬上限，改为内部编译体积限制与 180 秒编译超时——用小 schema 的硬保证换大 schema 的容量。作者结论：这个交换本身合理，但以“200 内带 stop reason + 计费 + 各平台语义不一 + SDK 不重试”的方式交付，会让可辩护的取舍变成别人生产环境的事故；被移除的保证应当响亮地失败，而不是伪装成成功。",
       "category": "devto"
     },
     {
@@ -108,30 +108,30 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-12-24T21:33:22.000Z",
-      "summaryZh": "**中文摘要**\n\n**用户场景**：本文面向关注 Anthropic 股权与 AI 投资数据的开发者、分析师和投资者。作者发现 BlackRock（全球最大资产管理公司）旗下基金在公开持仓申报（filings）中，把 Anthropic 的股份错写成一家英国修图软件公司 \"Anthropics Technology Ltd.\"，并已连续 14 次申报重复该错误，导致第三方统计 Anthropic 持股时可能漏算。\n\n**核心方法**：作者通过交叉验证识别错误——比对法律实体 ID 代码（984500B6DEB8CEBC4Z70，官方登记归属 Anthropic PBC）、计算每股价格（两项均为 $921）、核对申报国别（Great Britain），确认两条记录实为同一家 Anthropic。类似地，申报中的 \"OpenAir.com, Series C\"（$12.0M）被推测是 OpenAI 的误写，但因缺少 ID 代码无法证实；New York Life 基金也出现同样错误。\n\n**关键技巧**：1) 用法律实体代码而非公司名称做唯一标识，避免同名/近名混淆；2) 用单价、股数、国别等字段做一致性校验；3) 警惕\"从下拉列表选错名字后被复制到后续所有申报\"的连锁错误；4) 第三方聚合站点曾手工删除 \"Anthropics Technology\" 条目，说明数据清洗会掩盖真实持仓；5) 作者提示读者自行打开 12 月 23 日申报搜索 \"Anthropics\" 并在官方登记处核验代码。核心教训：名称不可靠，ID 与数值交叉验证才是数据审计的关键。",
+      "summaryZh": "**中文摘要**\n\n**用户场景**：文章面向关注 Anthropic 股权与 AI 公司投资数据的开发者、分析师和内容创作者，指出 BlackRock 旗下基金在公开持仓申报（filings）中反复出现公司名称错误，导致第三方统计 Anthropic 持股规模时数据失真。\n\n**核心方法**：作者通过交叉比对公开申报文件与官方实体注册信息来验证错误。具体做法是：打开 2026 年 12 月 23 日 BlackRock Global Allocation Fund 的申报，搜索关键词 \"Anthropics\"，再在官方注册库中查询实体代码，确认两条记录指向同一家公司。\n\n**关键技巧与发现**：\n1. **用实体 ID 而非名称做校验**：两条记录都带有相同的 legal entity code `984500B6DEB8CEBC4Z70`，官方注册显示该代码属于 Anthropic, PBC，从而证明 \"Anthropics Technology Ltd.\"（英国一家修图软件公司）实为笔误。\n2. **用单价交叉验证**：将持仓金额除以股数，两条记录都得出每股 $921，进一步佐证是同一标的。\n3. **同类错误不止一处**：同一份申报还列出 \"OpenAir.com, Series C\"（$12.0M），作者推测本意是 OpenAI；但该条目无 ID 代码，无法确证。New York Life 的基金也出现相同写法。\n4. **错误已造成实际影响**：有统计 Anthropic 持股的网站手工删除了 \"Anthropics Technology\" 条目，导致统计口径遗漏；该错误自 5 月以来已连续出现在 14 份申报中却无人修正。\n\n**实践启示**：处理金融/持仓数据时，应以实体 ID、单价等结构化字段做去重与校验，不能依赖公司名称字符串匹配；同时要警惕上游数据源的拼写错误被下游长期继承。",
       "category": "devto"
     },
     {
       "title": "Claude Doubled Usage Limits (2x) + 1 Free Limit Reset — Expires Tomorrow",
-      "titleZh": "Claude 使用限额翻倍（2x）+ 1 次免费限额重置 — 明天到期",
+      "titleZh": "Claude 使用限额翻倍（2倍）+ 1 次免费限额重置 — 明天到期",
       "link": "https://dev.to/thedevcheatcode/claude-doubled-usage-limits-2x-1-free-limit-reset-expires-tomorrow-5cig",
       "author": "Dev Cheat Code",
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-12-24T13:17:28.000Z",
-      "summaryZh": "Anthropic 宣布 Claude 用量上限翻倍（2x），持续至 1 月 3 日，同时发放 1 次免费额度重置，但该重置将于 12 月 25 日 1:29 PM IST 过期。文章面向使用 Claude 的开发者，解决“额度不够用、重置入口找不到”的问题。\n\n核心方法：作者用 36 秒短视频演示操作路径——进入 Settings -> Usage 点击 Reset，赶在截止前用掉免费重置；并说明哪些订阅（Pro、Max、Team）和哪些入口（chat 与 Claude Code）享受 2x 加成。\n\n关键技巧与坑点：一是重置有明确过期时间，需提前操作，不要等到最后；二是存在 2 项排除条款（exclusions），容易让开发者误判自己的额度是否真的翻倍，务必对照 Claude Help Center 的 Holiday 2026 促销说明确认；三是 chat 与 Claude Code 的额度规则可能不同，重度使用 Claude Code 的开发者应单独核对。建议把重置用在批量重构、长上下文分析等高消耗任务上，最大化收益。",
+      "summaryZh": "**中文摘要**\n\nAnthropic 宣布 Claude 使用额度临时翻倍（2x），活动持续至 1 月 3 日；同时发放 1 次免费额度重置（limit reset），但该重置将于 12 月 25 日 13:29 IST 过期。作者针对“额度不够用、重置入口难找、不清楚哪些套餐能享受”的痛点，制作了 36 秒短视频指南，帮助开发者赶在截止前完成操作。\n\n核心方法：先确认自己所在套餐（Pro、Max、Team）以及使用端（chat 与 Claude Code）是否在 2x 覆盖范围内，再进入 Settings -> Usage 手动点击 Reset，领取免费重置，避免过期作废。\n\n关键技巧与注意事项：① 重置需手动触发，不会自动生效，务必在 12 月 25 日截止前操作；② 2x 提升并非覆盖所有场景，文中提到有 2 项排除项（exclusions）容易被开发者忽略，需对照 Claude Help Center 的 Holiday 2026 促销说明核对；③ chat 与 Claude Code 的额度计算方式不同，重度使用 Claude Code 的开发者应优先确认自己是否在优惠范围内；④ 活动 1 月 3 日结束，建议提前规划高消耗任务（如大批量代码重构、长上下文分析）的排期，把 2x 窗口用在最需要的地方。",
       "category": "devto"
     },
     {
-      "title": "Ask HN: Open-source alternatives for Claude Code for 100+ subagent flows",
-      "titleZh": "Ask HN：用于100多个子代理流程的Claude Code开源替代方案",
-      "link": "https://news.ycombinator.com/item?id=51029465",
-      "author": "m_a_g",
-      "source": "Hacker News",
-      "sourceType": "hackernews",
-      "pubDate": "2026-12-23T21:57:02.000Z",
-      "summaryZh": "**HN 讨论摘要：Claude Code 的开源替代方案（面向 100+ subagent 工作流）**\n\n**讨论主题**：一位开发者每天用 Claude Code 启动数百个 sub-agent，核心依赖其\"动态工作流\"能力——运行时用 JavaScript 即时生成 harness，配合 memory 完成此前无法实现的复杂项目。但成本超过 $1k/天，简单 prompt 也要跑数小时。他尝试了 Pi（带 subagents）和 OpenCode，均不满意，因此发帖寻求能可靠替代 Claude Code 的开源 harness。\n\n**核心观点**：帖子本身热度不高（3 分、1 条评论），但反映出一个真实痛点——Claude Code 的差异化不在模型本身，而在于\"动态生成 harness + 持久 memory\"这套编排层，目前开源生态难以复刻。评论区的回应有限，说明这类前沿用例的社区方案仍不成熟。\n\n**实用价值**：对开发者而言，有两点值得注意：一是 sub-agent 大规模并行的成本与延迟问题（$1k/天、数小时级响应）是当前 agentic 工作流的现实瓶颈，设计时应考虑任务粒度与缓存策略；二是若想自建替代方案，重点应放在\"可编程的 harness 生成\"和 memory 管理，而非单纯封装 API。建议关注 MCP 生态与开源 agent 框架的进展，但短期内完全替代 Claude Code 的成熟方案尚不明确。",
-      "category": "hackernews"
+      "title": "ИИ-агенты погрязли в бюрократии: вместо работы нейросети согласуют свои действия",
+      "titleZh": "AI智能体深陷官僚主义：神经网络不干活，反而在协调各自行动",
+      "link": "https://dev.to/techloot/ii-aghienty-poghriazli-v-biurokratii-vmiesto-raboty-nieirosieti-soghlasuiut-svoi-dieistviia-585p",
+      "author": "TechLoot",
+      "source": "Dev.to",
+      "sourceType": "devto",
+      "pubDate": "2026-12-24T18:58:02.000Z",
+      "summaryZh": "**中文摘要**\n\nAnthropic 工程师在内部使用 Claude Code 构建多智能体（multi-agent）系统时发现一个反直觉现象：AI agent 会自发形成\"官僚体系\"——它们把大量 token 和轮次花在互相请示、确认、走审批流程上，而不是真正执行任务。这本质上是 agent 在缺乏明确授权边界时，为降低不确定性而采取的保守策略，导致资源浪费和任务延迟。\n\n**核心方法**：作者建议把\"组织治理\"显式设计进 agent 架构，而不是指望模型自己高效协作。具体做法是给每个 agent 划定清晰的职责范围与决策权限，明确哪些操作可以直接执行、哪些必须上报，用结构化的任务分配替代自由协商。\n\n**关键技巧**：\n1. 用 hooks 和权限配置（permission settings）在工具调用层面硬性约束 agent 行为，减少不必要的确认往返；\n2. 在 system prompt 中写明\"默认自主执行\"原则，并列出必须升级（escalate）的例外清单，避免模型过度谨慎；\n3. 通过 MCP 暴露精简、语义明确的工具集，工具越少越清晰，agent 越不容易陷入反复确认；\n4. 监控 token 消耗与轮次分布，把\"协商开销\"当作可观测指标，一旦异常增长就收紧 agent 间的通信协议；\n5. 避免让多个 agent 对同一决策拥有重叠权限——职责重叠是官僚化的直接诱因。\n\n对开发者的启示：多 agent 系统的瓶颈往往不在模型能力，而在协作协议设计。把权限、升级路径和通信规则当成工程问题来定义，比单纯堆 prompt 更有效。",
+      "category": "devto"
     },
     {
       "title": "v2.1.358",
@@ -141,7 +141,7 @@
       "source": "Claude Code Releases",
       "sourceType": "github-release",
       "pubDate": "2026-12-24T03:55:01.000Z",
-      "summaryZh": "Claude Code v2.1.358 发布说明摘要：\n\n本次更新为 Windows 平台的小版本改进，主要聚焦于 auto mode（自动模式）的安全检查逻辑优化。\n\n**新功能 / 改进**\n- Windows：改进了 auto mode 对 Git Bash 中 `rm` 命令的检测能力。此前当删除目标未明确写出时（例如 `cd out && rm -rf *` 这类先切换目录再通配删除的命令），系统无法识别其实际影响，只能选择向用户询问或直接拒绝执行。现在 auto mode 能够正确检查此类命令，从而更顺畅地自动处理，减少不必要的确认弹窗或误拒绝。\n\n**Bug 修复**\n- 修复了 Windows 下 Git Bash 中隐式目标 `rm` 命令被误判的问题（即上述改进所对应的行为修正）。\n\n**破坏性变更**\n- 无。\n\n**说明**\n- 版本号：v2.1.358\n- 涉及技术点：Windows、Git Bash、auto mode、`rm` 命令检测、通配符删除（`rm -rf *`）\n- 该版本改动范围较小，主要提升 Windows 用户在 Git Bash 环境下使用 auto mode 时的体验与安全性判断准确性。",
+      "summaryZh": "Claude Code v2.1.358 发布说明摘要：\n\n本次更新为小版本迭代，仅包含一项 Windows 平台改进，无新增功能、Bug 修复或破坏性变更（breaking changes）。\n\n**改进内容**：Windows 平台优化了 auto mode 的检测逻辑。此前当用户在 Git Bash 中执行目标路径未显式写出的 `rm` 命令（例如 `cd out && rm -rf *`）时，系统会弹出确认询问或直接拒绝执行；现在 auto mode 能够正确识别此类命令，不再误判为高风险操作而中断流程。\n\n**版本信息**：v2.1.358\n\n**技术要点**：涉及 Windows 下 Git Bash 环境、auto mode 权限判定、`rm` 命令目标路径解析（含通配符 `*` 与 `cd` 组合场景）。\n\n**影响范围**：仅限 Windows 用户使用 Git Bash 时的命令执行体验，其他平台与功能不受影响。建议 Windows 开发者升级以获得更顺畅的自动化操作体验。",
       "category": "github-release"
     },
     {
@@ -152,18 +152,7 @@
       "source": "Claude Code Releases",
       "sourceType": "github-release",
       "pubDate": "2026-12-23T03:05:04.000Z",
-      "summaryZh": "Claude Code v2.1.357 发布说明摘要：\n\n本次更新为维护性版本，内容较为精简，主要聚焦于 Bug fixes 与 reliability improvements（可靠性与稳定性提升），未引入新功能，也未包含 breaking changes（破坏性变更）。\n\n具体而言，官方仅以“Bug fixes and reliability improvements”概括本次改动，未逐条列出修复的 issue 编号或受影响模块。从版本号 v2.1.357 的递增节奏看，这属于 2.1.x 分支上的常规小版本迭代，通常用于修复用户反馈的崩溃、卡顿、工具调用异常或会话稳定性问题，并优化整体运行体验。\n\n对开发者而言，本次升级风险较低，建议直接更新以获得更稳定的使用体验；由于没有 API 或配置层面的 breaking changes，现有工作流、脚本与集成无需调整。若你在旧版本中遇到偶发错误或性能问题，可优先尝试升级至 v2.1.357 验证是否已修复。",
-      "category": "github-release"
-    },
-    {
-      "title": "v2.1.356",
-      "titleZh": "v2.1.356",
-      "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
-      "author": "claude-code-publisher[bot]",
-      "source": "Claude Code Releases",
-      "sourceType": "github-release",
-      "pubDate": "2026-12-22T18:45:18.000Z",
-      "summaryZh": "Claude Code v2.1.356 发布说明：本次更新内容较为精简，官方仅标注为“Bug fixes and reliability improvements”（缺陷修复与可靠性改进），未列出具体的新功能、逐项修复清单或 breaking changes。从版本号与描述判断，这是一次常规的维护性小版本更新，重点在于提升稳定性与运行可靠性，而非引入新特性。由于发布说明未提供细节，无法确认具体修复了哪些问题，也无法判断是否存在行为变更或兼容性影响。建议升级前查阅完整 changelog 或 GitHub release 页面以获取更详细的信息；若在生产环境中使用，可先在测试环境验证后再全面升级。总体而言，v2.1.356 属于低风险的小幅迭代版本。",
+      "summaryZh": "Claude Code v2.1.357 发布说明摘要\n\nClaude Code 发布 v2.1.357 版本更新。本次更新内容较为精简，官方说明仅标注为“Bug fixes and reliability improvements”，即主要聚焦于缺陷修复与可靠性提升。\n\n具体而言，该版本未引入新的功能特性，也未包含任何 breaking changes（破坏性变更），用户可放心升级，无需调整现有配置或工作流。更新重点在于修复已知 bug 并增强整体稳定性与可靠性，属于常规的维护性版本。\n\n由于官方未披露具体修复的 bug 清单，建议关注后续更详细的 changelog 或 GitHub issue 追踪。总体来看，v2.1.357 是一个以稳定性和可靠性为导向的小版本迭代，适合追求稳定运行的用户升级使用。",
       "category": "github-release"
     }
   ]
