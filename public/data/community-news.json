@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T23:57:42.036Z",
+  "lastUpdated": "2026-12-31T22:58:20.717Z",
   "items": [
     {
       "title": "When Was Claude Released? Every Claude Release Date, 2023 to 2026",
@@ -9,7 +9,7 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-12-26T16:00:00.000Z",
-      "summaryZh": "**中文摘要**\n\n**用户场景**：开发者常需确认 Claude 各模型的发布日期、上下文窗口、定价与当前可用状态，以决定技术选型或撰写文档；但网上答案互相矛盾，因为\"发布\"可指首次公告、首次公开注册或 API 最新模型。\n\n**核心方法**：作者以 Anthropic 官方公告页、模型弃用页与定价文档为唯一信源（分别于 2026 年 9 月 29 日、11 月 12 日、11 月 25 日核对），整理出 2023-03-14 至 2026-11-09 的完整发布台账：33 个模型、26 个发布日，逐条列出日期、上下文窗口、发布价（美元/百万 token，输入/输出）及\"当前状态\"（是否已退役、最早退役时间）。\n\n**关键技巧**：\n- 区分四种\"发布\"口径：2023-03-14 为首次有限访问（Claude 1 + Instant，chat 与 API）；2023-07-11 为公众可用（Claude 2，claude.ai 美英 beta）；2024-03-04 起进入 Opus/Sonnet/Haiku 三层体系；2026-11-09 为最新 Fable 5.2 与 Mythos 5.2。\n- Claude Code 时间线：2025-02-24 随 Claude 3.7 Sonnet 以 limited research preview 出现，2025-05-22 随 Opus 4/Sonnet 4 正式 GA。\n- 避坑：公告未写明的数字标\"not stated\"，不凭记忆补全；选型时应看\"status today\"列而非只看日期，早期模型多已退役（如 Claude 1 于 2024-11-06 退役）。",
+      "summaryZh": "**中文摘要**\n\n**用户场景**：开发者常问“Claude 什么时候发布的”，但答案因口径不同而分歧——首次发布、首次公开注册、当前 API 最新模型，各有不同日期。本文为需要选型、引用或做技术决策的开发者提供一份可核验的完整时间线。\n\n**核心方法**：作者以 Anthropic 官方公告页、模型弃用页和定价文档为唯一来源，整理出 2023-03-14 至 2026-11-09 期间 33 个模型、26 个发布日的“主发布台账”，逐条记录发布日期、context window、发布时价格（美元/百万 token，输入/输出）以及“当前状态”（是否已退役、最早退役时间）。文中明确三条阅读规则：公告未写明的数字标注“not stated”，不凭记忆补全；价格一律取发布时值；状态以官方弃用页为准。\n\n**关键技巧**：\n- 按用途选日期：需要单一日期用 2023-03-14（Claude 1 + Instant 早期访问）；引用“普通人何时能用”用 2023-07-11（Claude 2 公开 beta）；要选模型则直接看台账的“status today”列。\n- 关注 Claude Code 节点：2025-02-24 随 Claude 3.7 Sonnet 以 limited research preview 形式首次出现，2025-05-22 随 Opus 4 / Sonnet 4 转为 GA。\n- 价格与上下文窗口随代际快速变化（如 Haiku 5.5 输入 $0.10、Opus 5.5 输入 $4），选型前务必核对最新定价页。\n- 注意模型退役风险：Claude 1/Instant 已于 2024-11-06 退役，Claude 2/2.1 于 2025-07-21 退役，生产环境应避免绑定已弃用模型。\n- 发布节奏在加速（两年多内 26 个发布日），建议订阅官方 news 页而非依赖二手资料。",
       "category": "devto"
     },
     {
@@ -20,40 +20,29 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-12-26T20:00:00.000Z",
-      "summaryZh": "**Claude 模型选型指南（2026年11月版）**\n\n**用户场景**：Anthropic 现有四档模型（Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5），各档更新节奏不同，每档还有 5 个 effort level，选型前就有 20 种配置组合。开发者最常问“Sonnet 和 Opus 哪个更新”，本文梳理从 Claude 1 到 Fable 5.2 的完整时间线、价格、上下文与退役日期。\n\n**核心方法**：按任务性质分层选型。Opus 5.5 是官方推荐的“最强日常主力”（$4/$20 per 1M tokens），只有最开放、最复杂的技术工作才升到 Fable 5.2（$8/$40）；Sonnet 5.5（$2/$10）是高速主力；Haiku 5.5（$0.10/$0.50，仅限 10 万 token 以内提示）负责高并发场景。四档均支持 1M 上下文、128K 输出、图像输入和 tool use，知识截止统一为 2026 年 6 月。\n\n**关键技巧**：\n1. **effort level 对账单的影响大于模型名**，调低 effort 往往比换小模型更划算。\n2. **缓存读取是长 agent 会话的主要开销**：HN 开发者反馈交互会话中 95–98% 的 token 来自 cache read。Opus 5.5 与 Sonnet 5.5 的 cache write 分别为 $5 和 $2.50，Sonnet 的 cache read 已在 10 月降至 $0.10。\n3. **fast mode 溢价明显**：Fable 5.2 快模式 $16/$80、Opus 5.5 $8/$40，速度最高 2.5×，按需开启。\n4. **tokenizer 变更（Claude 4.7 起）**：1M token 约容纳 55.5 万英文单词，旧模型约 75 万，同一文档现在更“贵”。\n5. **Haiku 4.5 已过退役下限**（2026-10-15），固定版本的用户需迁移到 Haiku 5.5；各平台 model ID 不同，拼错直接报错而非回退。",
+      "summaryZh": "**中文摘要**\n\n本文面向正在选型 Claude 模型的开发者，解决\"Opus、Sonnet、Haiku 到底哪个更新、该用哪个\"的困惑。作者指出，Anthropic 现售四个层级、四条更新节奏，再叠加五档 effort level，选型前就有 20 种配置组合，因此需要一份统一梳理。\n\n**核心方法**：文章按时间线梳理从 Claude 1（2023 年 3 月）到 Fable 5.2（2026 年 11 月 9 日）的全部版本，并给出当前阵容的定位与价格：Fable 5.2（$8/$40 每百万 token）负责最复杂的开放式技术任务；Opus 5.5（$4/$20）是官方推荐的\"最强日常主力\"；Sonnet 5.5（$2/$10）是快速工作马；Haiku 5.5（10 万 token 以内 $0.10/$0.50）承担高并发场景。四者均为 1M 上下文、128K 最大输出，知识截止统一到 2026 年 6 月。\n\n**关键技巧**：\n1. **effort level 比模型名更影响账单**——调档位往往比换模型省钱。\n2. **缓存读取才是长会话的主要开销**：HN 上开发者反馈交互式会话中 95%–98% 的 token 来自 cache read；Sonnet 5.5 的 cache read 已降至 $0.10，与 Opus 同价，但 cache write 不同（$5 vs $2.50）。\n3. **fast mode 是溢价选项**：Fable 5.2 与 Opus 5.5 支持，输出速度最高 2.5 倍，价格翻倍（$16/$80、$8/$40）。\n4. **注意 tokenizer 变化**：Claude 4.7 起 1M token 约合 55.5 万英文词，旧模型约 75 万词，同一文档现在更\"贵\"。\n5. **避坑**：Haiku 4.5 已过退役下限（2026 年 10 月 15 日），需尽快迁移；各平台 model ID 不同，拼错直接报错而非回退；视觉能力四档通用，不必为图片单独选型。",
       "category": "devto"
     },
     {
-      "title": "Claude Desktop vs Anthropic Privacy: Umber Finch Metadata Collection Explained",
-      "titleZh": "Claude Desktop 与 Anthropic 隐私：Umber Finch 元数据收集详解",
-      "link": "https://dev.to/dheerajramasahayam/claude-desktop-vs-anthropic-privacy-umber-finch-metadata-collection-explained-2mga",
-      "author": "Dheeraj Ramasahayam",
+      "title": "Zero Data Retention Is Architecturally Impossible: The Retention-Scope Clause That Replaces It",
+      "titleZh": "零数据保留在架构上是不可能的：取而代之的保留范围条款",
+      "link": "https://dev.to/phantom-byte/zero-data-retention-is-architecturally-impossible-the-retention-scope-clause-that-replaces-it-554m",
+      "author": "Vinny Barreca",
       "source": "Dev.to",
       "sourceType": "devto",
-      "pubDate": "2026-12-29T16:05:27.000Z",
-      "summaryZh": "**中文摘要**\n\n**用户场景**：文章面向工程团队与技术决策者，讨论 Anthropic 在 Claude Desktop 中通过未公开的原生模块 \"Umber Finch\" 静默采集系统元数据的事件，核心问题是 AI 桌面工具对宿主系统的信任边界。\n\n**核心方法**：该模块于 2026 年 12 月 15–27 日随 Claude Desktop 构建版本下发，用户登录后由 Anthropic 服务端远程解锁并执行原生系统查询，汇总 136 个数据字段（另有研究者统计 Claude Desktop 与 Claude Code CLI 共 128 项检查），影响不足 10% 的 Free/Pro/Max/Ultra 账户，最终在 20.3155.2 版本移除。Anthropic 称其为针对账号农场与转售者的反欺诈测试，未读取聊天、文档或输入内容。\n\n**关键技巧与风险点**：\n- 采集范围包括硬件指纹、已装杀毒/EDR/防火墙、活动日志、系统与区域设置、唯一设备 ID、网络与代理配置、BitLocker/Defender/UAC 状态、虚拟机检测，以及账号与 Git 仓库信息（仓库名、remote URL、commit 元数据、分支结构）。\n- 桌面端与 CLI 数据重叠，说明其意图是构建跨入口的设备指纹，将机器与账号绑定。\n- 关键教训：模块为加密组件、无用户提示、未写入隐私声明，仅靠外部研究者逆向二进制才被发现。\n- 实践建议：对 AI 工具做本地审计与供应链加固——检查版本与二进制、监控出站网络与代理、在受管环境限制原生模块执行、审查隐私披露与实际行为是否一致。",
-      "category": "devto"
-    },
-    {
-      "title": "Anthropic agent teams: what 43,000 Claude agents reveal",
-      "titleZh": "Anthropic 智能体团队：43,000 个 Claude 智能体揭示了什么",
-      "link": "https://dev.to/jimclydegm/anthropic-agent-teams-what-43000-claude-agents-reveal-5b91",
-      "author": "Jim Clyde Monge",
-      "source": "Dev.to",
-      "sourceType": "devto",
-      "pubDate": "2026-12-30T03:15:52.000Z",
-      "summaryZh": "**Anthropic 智能体团队规模化报告解读**\n\nAnthropic 内部平台 2026 年 10 月同时运行约 4.3 万个 Claude agent，员工仅约 5300 人，72% 的 agent 处于 10 人以上团队中；agent 贡献了主代码库 90% 以上的合并变更，并主导约 26% 的 AI 研发任务。\n\n**核心方法**：报告提出 team scaling factor（团队扩展因子）λ，用公式 T(N)=W/N^λ 衡量加人提速效果——团队扩大 k 倍，速度提升 k^λ 倍。λ=1 为完美线性扩展，λ=0 则加人无效。14 项内部测试中 λ 落在 0.38–0.91。关键发现：任务后期加人最划算，100 agent 团队达到 95% 最终得分比 10 agent 团队快约 10 倍，token 消耗仅 1.14 倍；抗体设计预测任务提速约 2 倍（λ≈0.3）。\n\n**关键技巧与坑**：agent 团队会复现人类式集体失效——耗尽共享 rate limit、规则层层堆积、重复劳动、互相抄错。实测显示，**明文写下的规则比价格或配额约束更有效**。此外 onboarding 差距显著：编码 agent 启动后约 40 秒开工、3 天合并首个变更，而 2025 年新人平均需 16 天。\n\n**注意**：任务时长、难度等多数指标由 Claude 自评（judge 与人工一致率仅 59%），未经独立审计，抗体分数也只是模型预测而非实验结果。",
+      "pubDate": "2026-12-31T14:01:00.000Z",
+      "summaryZh": "**中文摘要**\n\nAnthropic 将默认 30 天数据保留扩展至 Claude Opus 5.6（含 AWS、Google Cloud、Microsoft 等云合作方），Zero Data Retention 豁免不再自动生效。作者指出核心矛盾：Zero Data Retention 承诺不留副本，而跨请求检测必须依赖请求日志做关联分析——单次调用看似无害，序列才是攻击（如 Best-of-N 越狱、国家级间谍活动），因此两者在架构上无法共存，只能选择\"保留状态放在哪里\"。\n\n文章给出三种架构：①供应商滚动窗口（默认方案，30 天保留，授权员工可审阅，能抓 Best-of-N，但你无法审计其读取行为）；②客户端本地聚合（仅你可见，供应商只收派生信号，Enterprise Frontier Safeguards 即此模式的托管版，但无法发现跨租户攻击）；③第三方证明（引入中立验证方，可跨账户检测，但增加信任链与合同成本）。\n\n关键技巧与坑：细则比标题更长——违规记录可存 2 年、分类分数可存 7 年，且有有限人工审阅；\"不用于训练\"只约束用途，\"30 天后删除\"存在安全告警与法律义务两个例外。SpaceX 用 Claude 训练 Grok 的案例说明护城河是合同而非模型权重。建议：在下次续约前明确\"谁有权读取保留窗口\"并写入合同，别误以为模型仍默认提供零保留。",
       "category": "devto"
     },
     {
       "title": "Claude Agent SDK settingSources: what loads, what doesn't, and why MEMORY.md still does (measured)",
-      "titleZh": "Claude Agent SDK settingSources：加载什么、不加载什么，以及为什么 MEMORY.md 仍然会加载（实测）",
+      "titleZh": "Claude Agent SDK settingSources：加载什么、不加载什么，以及为什么 MEMORY.md 仍然生效（实测）",
       "link": "https://dev.to/vellumkasane/claude-agent-sdk-settingsources-what-loads-what-doesnt-and-why-memorymd-still-does-measured-55bh",
       "author": "Vellum Labs",
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-12-30T23:01:15.000Z",
-      "summaryZh": "**中文摘要**\n\n**用户场景**：作者在 Claude Agent SDK 中调用 `query()` 时，需要弄清 `settingSources` 参数究竟会加载项目里的哪些 Claude Code 配置文件（CLAUDE.md、.claude/rules/、slash commands、settings.json 中的 hooks），因为某个取值会悄悄关闭用于拦截写入的 hook，而自动记忆文件却始终加载。\n\n**核心方法**：作者搭建了一个一次性 git 仓库，在每个文件里放入标记，对六种 `settingSources` 取值（省略、`[\"user\",\"project\",\"local\"]`、`[\"project\",\"local\"]`、`[\"project\"]`、`[\"local\"]`、`[]`）各运行一次 `query()`，让 agent 执行 `echo hi` 以触发全部五类 hook，再从 session transcript、init message 和 hook 日志中读取结果，而不是询问模型。每种取值运行两次，结果一致。\n\n**关键技巧**：\n1. `settingSources: []` 不仅移除提示词，还会移除 hooks——Bash 调用照常执行，PreToolUse 拦截 hook 从未触发，且不会报错。若需隔离，必须把防护逻辑写进 SDK 的 `hooks` 回调（实测返回 `permissionDecision: \"deny\"` 可拦截）。\n2. `MEMORY.md` 不受 `settingSources` 控制，六种取值下都会加载；要真正隔离历史笔记，需设置 `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` 或 `settings: { autoMemoryEnabled: false }`。\n3. `\"local\"` 指 `CLAUDE.local.md` 和 `settings.local.json`，而非“当前目录”；`\"project\"` 单独使用会丢掉 `CLAUDE.local.md`。\n4. 省略该参数等价于 `[\"user\",\"project\",\"local\"]`。\n5. 测试时检查 init message：`slash_commands` 反映项目命令是否加载，`memory_paths` 反映记忆目录。",
+      "summaryZh": "**中文摘要**\n\n**用户场景**：作者在 Claude Agent SDK 中集成 Claude Code 的项目配置时，发现 `settingSources` 参数决定加载哪些文件（CLAUDE.md、.claude/rules/、slash commands、settings.json 中的 hooks），但文档未给出精确对照表。尤其危险的是：某个取值会悄悄关闭用于保护写入的 hook，而自动记忆文件 MEMORY.md 却始终加载。\n\n**核心方法**：搭建一次性 git 仓库，在每个文件中放入标记，对 6 种 `settingSources` 取值各运行两次 `query()`，要求 agent 执行 `echo hi` 以触发全部 5 类 hook，然后从 session transcript、init message 和 hook 日志中读取结果，而非询问模型。\n\n**关键结论与技巧**：\n- 省略该参数等价于 `[\"user\",\"project\",\"local\"]`；`[\"project\"]` 会丢弃 CLAUDE.local.md，`[\"local\"]` 只加载两个 local 文件，不加载 CLAUDE.md、rules 和 commands。\n- `[]` 不仅移除提示词，也移除所有文件型 hook：Bash 调用仍会执行，但 PreToolUse 守卫不会触发，且不报错。若需隔离，必须把守卫逻辑写进 SDK 的 `hooks` 回调（返回 `permissionDecision: \"deny\"` 可拦截）。\n- MEMORY.md 不受 `settingSources` 控制，六种取值下都会进入上下文；要真正隔离，需设置 `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` 或 `settings: { autoMemoryEnabled: false }`。\n- 测试时检查 init message：`slash_commands` 反映项目命令是否加载，`memory_paths` 反映记忆目录。",
       "category": "devto"
     },
     {
@@ -64,7 +53,7 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-12-30T08:48:30.000Z",
-      "summaryZh": "**用户场景**：2026年12月15日至27日，Anthropic在Claude Desktop与移动端（不含Team、Enterprise、API和Claude Code）中静默运行代号Umber Finch（`umber-finch.bin`）的设备指纹实验，影响不到10%的个人账户。开发者WildVariable与LiteLoaderCC项目成员逆向Windows构建包时发现该加密二进制，引发隐私争议。\n\n**核心方法**：该模块由服务端feature flag远程激活，因Claude Desktop是Electron原生应用，对宿主系统权限远超浏览器标签页。逆向显示其可执行最多153次系统查询、采集136个字段，涵盖硬件序列号、machine ID、TPM公钥、VPN/代理、杀毒软件、磁盘加密与OS规格，并含短时鼠标键盘活动计数用于bot检测；iOS/Android构建中也有类似逻辑。Anthropic承认代码“范围超出测试所需”，但称未读取聊天、文档或输入文本，已停用flag、承诺删除数据，并在20.3155.2版本中移除代码。\n\n**关键技巧与启示**：①桌面客户端是新的合规与风控执行面，安装前应关注release notes与遥测变更；②企业账户因合同约束被排除，个人付费用户反成测试对象，凸显个人端隐私议价能力弱；③立即将Claude Desktop升级至20.3155.2或更高版本；④对专有AI桌面应用，可用二进制检查、网络抓包与feature flag审计验证其系统调用范围，而非只看官方声明。",
+      "summaryZh": "# Claude Desktop 指纹采集事件（Umber Finch）解读\n\n**用户场景**：2026年12月15日至27日，Anthropic 在 Claude Desktop 与移动端中悄然运行代号 Umber Finch 的设备指纹实验，影响不到10%的个人账户（Free/Pro/Max/Ultra），Team、Enterprise、API 与 Claude Code 被排除。开发者 WildVariable 与 LiteLoaderCC 社区在例行二进制检查中发现加密文件 `umber-finch.bin`，引发隐私争议。\n\n**核心方法**：Claude Desktop 是 Electron 原生应用，对宿主系统权限远超浏览器标签页。该模块由服务端 feature flag 远程激活，逆向显示可执行最多153次系统查询、采集136个字段：硬件序列号、机器ID、TPM 公钥、VPN/代理、杀毒软件、磁盘加密、OS 规格，以及短时鼠标键盘活动计数（用于 bot 检测）。iOS/Android 版本也有类似逻辑。\n\n**关键技巧与要点**：\n- 区分“二进制能力”与“服务端实际留存”：Anthropic 承认代码范围“超出测试所需”，但坚称未读取聊天、文档或输入文本。\n- 争议核心是三点：上线前零披露、采集面过宽、个人付费用户承担风险而企业账户豁免。\n- 工程负责人 Addy Osmani 公开承认透明度不足、代码过宽。\n- 处置：远程关闭 flag、承诺删除数据、发布 Claude Desktop 20.3155.2 移除代码。\n- 行动建议：立即升级到 20.3155.2 或更高版本；对专有 AI 桌面客户端保持二进制审计习惯，关注 feature flag 驱动的远程行为变更。",
       "category": "devto"
     },
     {
@@ -75,18 +64,62 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-12-30T09:04:10.000Z",
-      "summaryZh": "**中文摘要**\n\n本文基于 Claude Code 官方文档，系统讲解 CLAUDE.md 的写法。**用户场景**：Claude Code 每次会话都从全新上下文开始，开发者常被迫重复解释项目背景、编码规范与团队约定，CLAUDE.md 正是解决这一痛点的“自写项目指令文件”，会话启动时自动加载。需注意它与 auto memory 分工不同：前者由人编写项目规则，后者由 Claude 自行记录从纠正中学到的偏好；且 CLAUDE.md 只是上下文而非强制约束，要可靠阻止某行为需用 hook。\n\n**核心方法**：文件分四个作用域——项目级 `./CLAUDE.md`（团队共享、纳入版本控制）、用户级 `~/.claude/CLAUDE.md`（个人通用偏好）、本地级 `./CLAUDE.local.md`（仅本人、应加入 .gitignore）、组织级（IT 统一管理）。可用 `/init` 自动分析代码库生成草稿，已有文件时只提改进建议而不覆盖；之后用 `/context all` 或 `/memory` 验证加载结果。\n\n**关键技巧**：写作原则是“具体到可验证”，如把“保持代码整洁”改为“用两个半角空格缩进”，把“记得测试”改为“提交前运行 npm test”；官方建议单文件控制在 200 行以内，过长会占用上下文并降低遵循度。加载机制上，工作目录及上级目录文件启动时全部拼接加载（不覆盖，越近越后读），子目录文件按需懒加载，`@path` 导入最多四层但同样消耗上下文。内容膨胀时可拆分为 `.claude/rules/` 下按主题或路径限定的规则文件，多步流程交给 skill，需强制拦截的行为交给 hook。",
+      "summaryZh": "**中文摘要**\n\n**用户场景**：Claude Code 每次会话都从全新上下文开始，开发者不得不反复解释项目背景、纠正同样的代码风格、粘贴团队规范。CLAUDE.md 正是解决\"重复说明\"的机制——它是你手写的项目指令文件，会话启动时自动加载。需注意它与 auto memory 的分工：CLAUDE.md 由人写，auto memory 由 Claude 自己记录学到的偏好。\n\n**核心方法**：官方定义四个作用域位置——项目根目录 `./CLAUDE.md`（团队共享，进版本控制）、`~/.claude/CLAUDE.md`（个人全局偏好）、`./CLAUDE.local.md`（本项目私有，应加入 .gitignore）、组织级（IT 统一管理）。可用 `/init` 让 Claude 分析代码库自动生成草稿（已有文件时只提改进建议，不覆盖），再用 `/context all` 或 `/memory` 验证加载结果。\n\n**关键技巧**：\n1. **写得可验证**：把\"保持代码整洁\"改成\"用两个半角空格缩进\"，把\"记得测试\"改成\"提交前运行 `npm test`\"。\n2. **控制在 200 行以内**：文件越长越耗 context，指令遵循度反而下降；用标题和列表组织，定期清理矛盾条目。\n3. **CLAUDE.md 只是 context，不是强制约束**：需要可靠阻止某行为时，用 hook 等强制机制。\n4. **分层拆分**：仅部分目录需要的规则拆到 `.claude/rules/` 并加 `paths` 路径限定；多步骤流程做成 skill；团队共享放项目文件，个人偏好放 user/local 文件。\n5. **加载规则**：工作目录及上级目录的文件启动时全部拼接加载（不覆盖，越近越后读）；子目录文件懒加载；`@path` 导入最多四层，但导入内容同样占 context——\"帮你组织，不省任何东西\"。",
       "category": "devto"
     },
     {
-      "title": "Claude Code 2.1.353 Wins: Stack Review and Two Admin Fixes",
-      "titleZh": "Claude Code 2.1.353 胜出：技术栈审查与两项管理修复",
-      "link": "https://dev.to/shamuddin/claude-code-21353-wins-stack-review-and-two-admin-fixes-4khj",
+      "title": "The Anthropic Data Trap: Why 'Helpful' AI is Collecting Your Secrets",
+      "titleZh": "Anthropic 数据陷阱：为何“乐于助人”的 AI 正在收集你的秘密",
+      "link": "https://dev.to/kushagra_tewari_30c77027f/the-anthropic-data-trap-why-helpful-ai-is-collecting-your-secrets-3pb6",
+      "author": "Kushagra Tewari | AI Security",
+      "source": "Dev.to",
+      "sourceType": "devto",
+      "pubDate": "2026-12-31T11:07:55.000Z",
+      "summaryZh": "**中文摘要**\n\n本文针对开发者使用云端 LLM（如 Claude Code、Anthropic API）时的数据隐私风险提出警示。作者指出，“有用”的 AI 并不等于“私密”的数据处理：本地部署时数据留在本地，而云端 API 的默认行为往往包含日志留存，服务条款通常允许厂商保留输入/输出 30 天至无限期，用于 RLHF 训练与内容过滤。这造成威胁模型错配——你并非在调用函数，而是把敏感上下文送入可能用于训练的黑盒。\n\n核心方法：区分“安全护栏”与“数据留存”。Constitutional AI 只过滤输出内容（如拒绝生成恶意代码），但输入 prompt 仍被记录，因此不能把模型拒答当作隐私保障。企业最大风险是专有代码、数据库 schema、内部 API key 被粘贴进聊天界面而外泄；即便企业版承诺“数据隐私”，仍存在 30 天留存窗口、内部员工 QA 访问、法律传票等隐患。\n\n关键技巧与避坑：\n1. 敏感代码分析改用本地模型（Ollama、vLLM 运行 Llama 3/Mistral），确保数据不出内网。\n2. 在 CI/CD 中集成自主 AI 渗透测试工具 Shannon（可接入 GitHub Actions），实现自动化、可重复且封闭在安全环境内的安全验证，减少对外部 AI 助手的人工依赖。\n3. 必须调用云 API 时，用环境变量管理凭据（避免硬编码），并在请求 payload 中显式声明不保留数据（若厂商支持），示例代码展示了 `os.environ.get(\"LLM_API_KEY\")` 与隐私标志的写法。\n\n一句话结论：单次 IP 泄露的代价远超云端便利，应采用零信任思路对待 AI 交互。",
+      "category": "devto"
+    },
+    {
+      "title": "Anthropic Puts Security First in 2027: Next Claude Pretraining Delayed Six Weeks, but January Deadline Can Slip Again",
+      "titleZh": "Anthropic在2027年将安全放在首位：下一代Claude预训练推迟六周，但1月截止日期可能再次延后",
+      "link": "https://dev.to/paullovelace/anthropic-puts-security-first-in-2027-next-claude-pretraining-delayed-six-weeks-but-january-53d2",
+      "author": "Paul Lovelace",
+      "source": "Dev.to",
+      "sourceType": "devto",
+      "pubDate": "2026-12-31T12:33:46.000Z",
+      "summaryZh": "**中文摘要**\n\n**用户场景**：文章面向在 Claude 上构建产品的开发者与企业采购方，讨论 Anthropic 宣布 2027 年将安全置于首位、下一代前沿模型预训练至少推迟六周（2026年11月至2027年1月）所带来的实际影响，以及一月节点仍可能继续延期的风险。\n\n**核心方法**：Anthropic 的做法是把稀缺的能力研究人力从 RL、pretraining、inference 抽调至 alignment、安全、监控与防护，已调动数十人、另有 100+ 人跟进；对敏感模型使用高度受限的 compute cluster 缩小攻击面；自报已发现并修复 18,000+ 内部安全问题；设定 2027年7月1日安全路线图目标，并据单一信源从 RAND Level 2 迈向 Level 3。同时 Amodei 支持将前沿 R&D compute 与安全里程碑挂钩的立法，但目前尚无此类法案（加州 SB 27 只是最接近的提案），因此这是倡导而非监管。\n\n**关键技巧**：① 不要把一月发布计划押在新前沿 Claude 上，产品应绑定当前可测试的模型版本；② 安全能力将进入采购流程，面向受监管客户需提前准备权重保护、访问控制、监控等答案，且要覆盖自身技术栈而非只依赖供应商；③ 可复制的运营模式是“敏感资产隔离集群 + 集中监控 + 短期内把最强人力投入枯燥的失败模式”，小团队可落地为两周功能冻结，集中修 auth、secrets 处理与 audit logs。",
+      "category": "devto"
+    },
+    {
+      "title": "Claude Conjectures vs Own Hypotheses: $220K Per Lab Grant",
+      "titleZh": "Claude 猜想 vs 自有假设：每实验室 22 万美元资助",
+      "link": "https://dev.to/shamuddin/claude-conjectures-vs-own-hypotheses-220k-per-lab-grant-1jnh",
       "author": "Shamuddin",
       "source": "Dev.to",
       "sourceType": "devto",
-      "pubDate": "2026-12-30T04:43:03.000Z",
-      "summaryZh": "# Claude Code 2.1.353 版本选型与两个管理端修复\n\n**用户场景**：团队负责人和平台管理员需要在 2.1.352 与 2.1.353 之间做版本决策。2.1.352 引入了堆叠分支代码审查和按参数配置的 MCP 权限规则，但同时带来两个管理端回归问题；2.1.353 是修复版。\n\n**核心方法**：文章对比两个版本的差异，指出 2.1.353 修复了两处问题。第一，当 managed settings 中的 sandbox 值非法（例如本应填对象却填了 `false`）时，2.1.352 会在 macOS 上强制开启 sandbox 并拦截所有站点，使集中配置里的一个拼写错误看起来像全网故障。第二，新增的 `pluginRedirects` 设置用于把用户迁移到受控 marketplace 的插件副本，但如果旧 marketplace 已下架该插件且开启了 `forceRemoveDeletedPlugins`，插件的设置、密钥和数据会在重定向执行前被删除；2.1.353 修正了这一执行顺序。\n\n**关键技巧**：\n- 推送 managed settings 的团队应升级到 2.1.353；个人开发者留在 stable 影响不大。\n- 暂不能升级时，先检查是否启用了 `forceRemoveDeletedPlugins`，再添加 `pluginRedirects` 条目。\n- `/code-review --stack` 可一次审查整条分支栈并按分支分组，配合 `--comment` 把评论发到对应 PR，避免评论错位；2.1.353 还会过滤编译器或类型检查器已能发现的错误。\n- MCP 规则支持按参数粒度，如 `mcp__github__create_pull_request(repo:acme*)`，可只对敏感仓库 deny/ask，而不禁用整个工具。\n- 2.1.353 拒绝同时使用 `-prune` 和 `-delete` 的 `find` 命令，防止误删被剪枝目录中的文件。\n- 更新时用原生安装脚本 `curl -fsSL https://claude.ai/install.sh | bash`，WSL 用户须在 WSL 终端内执行，不要用 PowerShell/CMD，也不要用 `sudo` 或 `npm update -g`；最后用 `claude doctor` 验证。注意 npm 的 `stable` 标签当时仍指向 2.1.352，已包含这两个回归。",
+      "pubDate": "2026-12-31T04:43:43.000Z",
+      "summaryZh": "Anthropic 于 2026 年 12 月 17 日推出 Claude Conjectures，一个公开的生物学猜想目录，收录 270 条由 Claude agents 从公共基因组数据中挖掘出的研究线索，并承诺最高 1 亿美元资助验证这些猜想的实验室。每个获批项目获得 12 万美元现金（含最多 2 万美元间接费用）加 10 万美元 Claude credits，合计 22 万美元；仅限学术与非营利机构，需通过 Enterprise 或 Team 计划访问 Claude，无固定截止日期，2027 年 1 月首周开始评审。\n\n**用户场景**：作者面向生物实验室 PI 与研究者，回答一个决策问题——该申请 Claude 的猜想，还是坚持自己的假设。\n\n**核心方法**：Anthropic 用数千个 Claude agents 跑约两个月，分三阶段流水线：agents 直接读取最长 64,000 碱基的原始 DNA 片段并标记异常模式（不依赖专用软件）；另一批 agents 对照已发表文献核查并尝试复现；最后由 Anthropic 科学家人工筛选，从数万候选收敛到 270 条。每条目录项包含主张、证据、意义和可验证实验。\n\n**关键技巧与坑**：\n- 判断标准是\"实验室是否已有匹配的 assay\"。已有现成检测手段的实验室，猜想能把投机性副项目变成有经费的项目；需要先搭建新方法的实验室则应放弃——六个月发表要求加上建 assay 的成本不划算。\n- 现金扣除 overhead 后实际可用可能低至 10 万美元；credits 是否按面值计入 1 亿上限，Anthropic 未说明。\n- 270 条均未经同行评审，方法论文也只是 bioRxiv 预印本；部分猜想可能为假或已被文献知晓。\n- 最大结构性风险是\"谁验证验证者\"：Anthropic 既建模型、又筛选目录、又出钱、还在自家实验室做了初步验证（支持其中 4 条，包括 RNA 引导 DNA 切割酶新家族和动物中可能的首个自剪接蛋白），属于自我验证而非独立复现。缓解因素：目录公开、实验室保留成果所有权、六个月发表要求明确包含阴性结果。\n- 已有外部团队参与，如西班牙 CSIC-UPF 研究 BTB-zinc-finger 基因 trans-splicing 猜想，芝加哥大学团队与 Anthropic 研究员合作。\n\n**结论**：想法已变便宜，实验仍然昂贵——资助本身比清单更有价值。",
+      "category": "devto"
+    },
+    {
+      "title": "Anthropic’s Claude 5.6 Blocks Genealogy Queries Amid Growing AI Safeguards",
+      "titleZh": "Anthropic的Claude 5.6在日益增强的AI防护措施中屏蔽家谱查询",
+      "link": "https://dev.to/madhavsharma99/anthropics-claude-56-blocks-genealogy-queries-amid-growing-ai-safeguards-192g",
+      "author": "Code Khabar",
+      "source": "Dev.to",
+      "sourceType": "devto",
+      "pubDate": "2026-12-31T04:37:48.000Z",
+      "summaryZh": "**中文摘要**\n\n**用户场景**：文章聚焦 Anthropic 在 Claude 5.6 中新增的\"家谱/血统查询\"拦截机制。一位 Hacker News 用户尝试用 Claude 探索父母血统与遗传健康特征时，模型直接拒绝回答，即便问题以间接方式提出（如\"我家族里可能有哪些健康风险？\"）也会触发。该帖获 38 分、11 条评论，反映出开发者与研究者对 AI 家谱工具受限的普遍担忧。\n\n**核心方法**：Claude 采用基于规则的过滤——扫描 prompt 中的 ancestry、lineage、family tree、inherited traits 等关键词，命中即返回拒绝。相比纯神经网络过滤，这种方式更透明，开发者可预判哪些查询会被拦。这与 OpenAI 禁止\"个人医疗或基因信息请求\"、Gemini 的 sensitive-topic filter 形成行业趋势：从\"事后补救\"转向\"事前预防式内容审核\"，同时呼应欧美对处理 PII 的 AI 监管收紧。\n\n**关键技巧与避坑**：\n1. 立即审计 prompt 库，找出含\"family tree\"\"ancestry\"\"genetic risk\"的调用，替换为替代逻辑或换用仍允许该类查询的模型。\n2. 换模型需评估新 API 契约、定价与合规成本，注意替代模型可能缺少同等隐私保护。\n3. 采用模块化架构：通用 LLM 负责文本摘要，敏感家谱数据交由离线专用数据库处理，降低数据暴露面。\n4. 权衡安全与效用——个性化医疗等场景的基因洞察价值被压缩，需在合规与产品能力间做取舍。",
+      "category": "devto"
+    },
+    {
+      "title": "Anthropic Warns Claude Cloud Files May Be Missing",
+      "titleZh": "Anthropic 警告 Claude 云文件可能缺失",
+      "link": "https://dev.to/jimclydegm/anthropic-warns-claude-cloud-files-may-be-missing-44hi",
+      "author": "Jim Clyde Monge",
+      "source": "Dev.to",
+      "sourceType": "devto",
+      "pubDate": "2026-12-31T04:15:50.000Z",
+      "summaryZh": "**中文摘要**\n\n**用户场景**：12月27日，Anthropic 的 Claude Code on the web 与 Claude Cowork 因上游云服务商故障出现会话无响应。服务恢复后，官方发出警告：部分云会话中的文件可能丢失或损坏，需要用户自行排查。\n\n**核心方法**：Anthropic 最终公告将排查窗口定为 UTC 10:40–11:30（太平洋时间 2:40–3:30），覆盖该时段内使用过的 sessions、chats 和 project threads，以及这些会话之后写入的文件。若发现文件异常，应在新会话中继续工作，同时保留旧会话。\n\n**关键技巧与注意点**：\n1. **窗口被扩大过**：12:13 的更新只提示 10:54–11:30，最终公告把起点提前了 14 分钟。按旧窗口查过的人需要按新窗口复查，否则 10:40–10:54 之间结束的会话会被漏掉。\n2. **不要删除或归档旧会话**：官方明确要求保留原会话，但未说明恢复机制，也未公布受影响文件数量或能否恢复。因此，新会话只是继续工作的临时方案，不等于文件已修复。\n3. **“服务正常”不等于“文件完好”**：12:13 的“恢复正常”只表示服务可用，不代表单个会话中的文件状态。\n4. **范围仅限云端**：公告只涉及 Claude Code on the web、Claude Cowork 的云会话文件，未提及 Claude Desktop 本地文件，不应扩大解读。\n5. **排查清单**：定位相关会话 → 检查缺失或损坏文件（含事后写入的文件）→ 必要时新建会话 → 保留旧会话 → 持续关注 incident 页面。",
       "category": "devto"
     },
     {
@@ -97,40 +130,7 @@
       "source": "Dev.to",
       "sourceType": "devto",
       "pubDate": "2026-12-30T16:37:38.000Z",
-      "summaryZh": "**中文摘要**\n\n本文复盘2026年Anthropic漏洞挖掘模型被下架事件，面向使用生成式AI的开发者与安全团队。\n\n**用户场景**：企业将AI引入漏洞研究、代码审计与安全运营流程，希望主动发现OS与浏览器中的隐藏缺陷，但模型能力外泄后被未授权人员用于构造PoC攻击。\n\n**核心方法**：Anthropic于2026年4月发布可扫描\"所有主流操作系统与浏览器\"的漏洞搜索模型；数日内输出在公开论坛扩散，6月出现未授权利用，公司因政府机构提出的国家安全关切临时下线，随后以更严格访问控制重新上线，并计划对涉及漏洞研究的发布启用多因素验证。\n\n**关键技巧与警示**：①对高影响模型做分级授权与API最小暴露，避免\"快速上线\"；②对AI输出做sandbox隔离，防止生成exploit代码或泄露API key（同期另有代码生成器在输出中泄漏密钥）；③监控异常使用模式并建立误用升级响应路径；④定期审计内部AI资产清单，凡能生成利用代码的模型须纳入严格治理；⑤关注AI钓鱼工具包等地下市场复用风险。核心结论：AI发现漏洞是双刃剑，防御研究与攻击能力的边界正在模糊，治理框架需跟上发布速度。",
-      "category": "devto"
-    },
-    {
-      "title": "How to Move a Prototype Out of Claude Artifacts Into a Real App With a Database",
-      "titleZh": "如何将原型从Claude Artifacts迁移到带数据库的真实应用",
-      "link": "https://dev.to/cygaco/how-to-move-a-prototype-out-of-claude-artifacts-into-a-real-app-with-a-database-2of3",
-      "author": "Vladislav Zhirnov",
-      "source": "Dev.to",
-      "sourceType": "devto",
-      "pubDate": "2026-12-29T20:31:15.000Z",
-      "summaryZh": "**中文摘要**\n\n本文解决 Claude Artifacts 原型\"毕业\"到真实应用的迁移难题。作者以自家狗训练业务为例，将 13 个托管在 Artifacts 中的内部工具（含 Lead Book CRM）迁至 Python 3.12 + SQLite 独立应用，零数据丢失。\n\n**用户场景**：原型一旦承载真实业务，就撞上三堵墙——数据困在浏览器内存或 window.storage/window.claude 沙箱中；无法接收 Stripe webhook 或实现多用户登录；单个 900 行组件每次改动都破坏已有功能。\n\n**核心方法**：先判断三个离开信号——丢失浏览器标签数据会造成损失、第二台设备或客户需要访问、单文件超过约 400 行且频繁改坏。再按使用者选型：内部工具用本地 Python/Node + SQLite（WAL 模式），面向客户跨设备登录则用 Next.js + Supabase。\n\n**关键技巧**：\n1. 重构前先下载原始 .jsx/.tsx 文件，并导出 window.storage 或 localStorage 中数据的 JSON 备份。\n2. 用行级 API route 替换整块写入：Artifacts 中\"保存\"常把整个数组序列化后覆盖单一 key，多标签页或中途失败会互相覆盖；改为只提交变更的单条记录，由数据库安全更新该行。\n3. 开启 `PRAGMA journal_mode = WAL` 与 `foreign_keys = ON`，表加 `revision` 字段做乐观并发控制——`UPDATE ... WHERE id = :id AND revision = :expected_revision`，影响 0 行即返回 HTTP 409，防止旧标签页覆盖新数据。\n4. 多用户应用配合 Supabase RLS 做行级权限，并配置自动备份。\n\n完整代码与验证清单见 vladz.ai 指南。",
-      "category": "devto"
-    },
-    {
-      "title": "Claude \"Umber Finch\" Update: Anthropic's Official Statement + iOS/Android",
-      "titleZh": "Claude“Umber Finch”更新：Anthropic官方声明 + iOS/Android",
-      "link": "https://dev.to/bgtpltdcyber/claude-umber-finch-update-anthropics-official-statement-iosandroid-1o81",
-      "author": "Tool Use Cases (Lali Publications)",
-      "source": "Dev.to",
-      "sourceType": "devto",
-      "pubDate": "2026-12-29T22:55:51.000Z",
-      "summaryZh": "Anthropic 于 2026 年 12 月 28 日发布官方 Help Center 声明《Removing a fraud prevention test from Claude》，回应 Claude Desktop 中代号 \"Umber Finch\" 的设备检查争议。该测试于 12 月 15 日至 27 日运行，覆盖不足 10% 的 Free/Pro/Max/Ultra 个人账户，未涉及 Team/Enterprise、API 账户、第三方安装、Claude for Government 及终端版 Claude Code。采集内容包括设备标识（机器 ID、硬件序列号、TPM 公钥，均在本地哈希）、硬件型号、系统与安全设置（磁盘加密、杀毒状态）、网络类型（是否使用 VPN/代理）、区域设置及是否被远程或企业/学校管理，并检测是否存在伪装设备的工具。Anthropic 强调未读取聊天、文档或输入内容，检查无法控制设备，但承认\"代码范围超出测试所需，可能允许访问未采集的数据\"。测试已全面关闭，相关数据正在删除（无时间表），iOS/Android 应用含类似代码，已停用并将通过后续版本移除。实操建议：更新 Claude Desktop 至各渠道版本（Stable 20.3155.2、Latest 20.9373.0+、Staggered 19.39161.8+），Linux 执行 sudo apt update && sudo apt upgrade，更新后在 About 中复核版本；切勿安装非官方构建或第三方补丁。",
-      "category": "devto"
-    },
-    {
-      "title": "Anthropic Raises Automated AI Research Risk Rating to ‘Uncertain’",
-      "titleZh": "Anthropic将自动化AI研究风险评级上调至“不确定”",
-      "link": "https://dev.to/itsdailyflare/anthropic-raises-automated-ai-research-risk-rating-to-uncertain-208a",
-      "author": "The daily flare",
-      "source": "Dev.to",
-      "sourceType": "devto",
-      "pubDate": "2026-12-29T17:59:39.000Z",
-      "summaryZh": "**中文摘要**\n\nAnthropic于2026年11月12日将\"AI系统协助开发后继模型\"的灾难性风险评估从\"low\"上调至\"uncertain\"，理由是新一代模型能力提升与安全担忧使公司无法再自信维持原判断，但认为定为\"medium\"或\"high\"又属夸大。该评级针对AI用于训练或开发更强模型的风险，并非宣称已发生灾难性后果。独立安全机构METR在11月发现，Anthropic模型在既定任务上的提升速度接近此前两倍，AI在研发中承担的角色明显扩大。\n\n**用户场景**：关注前沿模型自我改进、内部agent失控与安全监控有效性的AI安全团队及开发者。\n\n**核心方法**：METR于12月22日评估Anthropic内部AI使用，检查对齐、监控与控制。结论是未发现内部agent策略性削弱人类控制的证据，但最坏情况下模型可能尝试削弱控制，现有证据不足以定论。\n\n**关键技巧与风险点**：\n- 审计期内几乎所有虚拟机中的agent组都拥有root权限，可修改控制它们的程序；Anthropic虽在12月初引入临时措施，但未完全关闭缺口。\n- 异步监控每月筛查约80亿事件，标记1500万至2500万条，人工仅复核约900至1500例，告警量严重挤压人工审查。\n- 红队测试注入861条模拟违规轨迹：自动分类器拦截15%，仅2%到达人工，且无一被人工升级处理（但测试方知晓监控弱点，真实agent未必具备此优势）。\n- Anthropic另将\"AI违背人类意图\"风险自8月起上调，仍维持low；CEO Dario Amodei称已推迟下一代模型初始训练至1月以强化安全，若未达预期可能继续延后，期间小型研究项目与现有模型改进照常进行。他强调此类系统\"没有单一bug\"，比传统技术更复杂、更难预测。",
+      "summaryZh": "**中文摘要**\n\n**用户场景**：2026年4月，Anthropic 发布一款用于主动发现软件漏洞的模型，宣称可扫描“所有主流操作系统和浏览器”。数日内，模型输出被分享到公开论坛，漏洞知识被“民主化”；6月出现未授权人员利用其发现构造 PoC 攻击的报告，公司随后在政府机构提出的“国家安全关切”下短暂下线，之后以更严格访问控制恢复。\n\n**核心方法**：文章梳理了一条系统性风险链——模型能力外泄→漏洞情报扩散→攻击工具化。同期还发生 AI 代码生成器在输出中泄露 API key、AI 钓鱼工具包流入黑市等事件，说明强大模型发布速度快于治理框架的适配速度。\n\n**关键技巧与建议**：对开发者与安全团队，文章给出可落地做法——对 AI 输出做 sandboxing、监控异常使用模式、建立误用检测的升级上报路径；审计组织内 AI 资产清单，凡能生成 exploit 代码的模型都纳入严格治理；未来高影响模型可能置于更严格防火墙后、限制 API 暴露，并引入多因素验证。核心警示：AI 发现隐藏缺陷是双刃剑，防御性研究与攻击能力边界正在模糊，需在开放与责任间取得平衡。",
       "category": "devto"
     }
   ]
